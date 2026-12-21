@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair, Alata, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/layout/Header";
 
 const playfair = Playfair({
   subsets: ["latin"],
@@ -33,6 +34,8 @@ export const viewport: Viewport = {
   ],
 };
 
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: {
@@ -41,9 +44,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${playfair.variable} ${alata.variable} ${sourceCode.variable}`}
     >
-      <body>{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }
