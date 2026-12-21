@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { products, type Product } from "@/lib/products";
+import { useCart } from "@/features/cart/CartContext";
 
 const FRAMES = ["Studio View", "Profile Detail", "Outsole Detail", "Colourway Archive"];
 
@@ -54,6 +55,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [frame, setFrame] = useState(0);
   const [size, setSize] = useState("EU 42");
   const [qty, setQty] = useState(1);
+  const { add } = useCart();
 
   const short = product.name.replace("Yeezy Slides ", "").replace(/'/g, "");
   const total = product.priceNgn * qty;
@@ -226,7 +228,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 <span className="font-mono text-mono-sm text-eyebrow">Selected: {size}</span>
               </div>
               <div className="grid grid-cols-4 gap-gutter-xs">
-                {SIZES.map((s) => (
+                {SIZES.map((s) => ({ ...s, out: !product.sizes.includes(s.label) })).map((s) => (
                   <button
                     key={s.label}
                     type="button"
@@ -279,6 +281,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               <button
                 type="button"
                 disabled={!product.inStock}
+                onClick={() => add(product.id, size, qty)}
                 className="inline-flex w-full items-center justify-center gap-gutter-xs rounded-full bg-primary px-gutter-lg py-3.5 font-label text-label-lg text-on-primary transition duration-state-change hover:opacity-90 disabled:opacity-40"
               >
                 <ShoppingBag size={18} aria-hidden="true" />

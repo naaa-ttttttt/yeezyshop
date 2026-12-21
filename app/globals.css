@@ -196,3 +196,5 @@ body {
 @theme inline {
   --color-eyebrow: var(--eyebrow);
 }
+
+@theme { --color-on-success: #ffffff; }

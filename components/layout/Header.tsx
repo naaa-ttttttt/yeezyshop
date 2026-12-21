@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import { useCart } from "@/features/cart/CartContext";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -17,6 +18,7 @@ const NAV_LINKS = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { count, openBag } = useCart();
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -88,15 +90,16 @@ export default function Header() {
             >
               <User size={18} aria-hidden="true" />
             </Link>
-            <Link
-              href="/cart"
+            <button
+              type="button"
+              onClick={() => { setMenuOpen(false); openBag(); }}
               className="inline-flex shrink-0 items-center gap-gutter-sm whitespace-nowrap rounded-full bg-primary px-gutter-md py-2.5 font-label text-label-lg text-on-primary transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 lg:px-gutter-lg"
             >
               <ShoppingBag size={18} aria-hidden="true" />
               <span>
-                Bag (<span className="tabular-nums">0</span>)
+                Bag (<span className="tabular-nums">{count}</span>)
               </span>
-            </Link>
+            </button>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}

@@ -4,12 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { useCart } from "@/features/cart/CartContext";
 
-// Sample order until the real bag exists.
-const ITEMS = [
-  { name: "Yeezy Slides 'Glow Green'", size: "EU 42", qty: 1, price: 45000 },
-  { name: "Yeezy Slides 'Ochre'", size: "EU 43", qty: 1, price: 45000 },
-];
 const STATES = ["Lagos", "FCT Abuja", "Rivers", "Oyo", "Ogun", "Enugu", "Kano", "Other"];
 
 const CARD = "flex flex-col gap-gutter-md rounded border border-outline-variant bg-surface-low p-gutter-lg";
@@ -38,7 +34,7 @@ export default function CheckoutForm() {
   const [delivery, setDelivery] = useState("lagos-same-day");
   const [done, setDone] = useState(false);
 
-  const total = ITEMS.reduce((s, i) => s + i.price * i.qty, 0);
+  const { lines, subtotal: total } = useCart();
 
   const set = (f: Field) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setValues((v) => ({ ...v, [f]: e.target.value }));
@@ -199,21 +195,21 @@ export default function CheckoutForm() {
             <aside className="flex flex-col gap-gutter-lg rounded border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">
               <div className={CARD_HEAD}>
                 <h2 className={H2}>Order Summary</h2>
-                <Link href="/shop" className="font-mono text-mono-sm text-eyebrow hover:underline">
+                <Link href="/cart" className="font-mono text-mono-sm text-eyebrow hover:underline">
                   Edit Bag
                 </Link>
               </div>
 
               <div className="flex flex-col gap-gutter-md">
-                {ITEMS.map((i) => (
-                  <div key={i.name} className="flex items-center gap-gutter-md">
+                {lines.map((i) => (
+                  <div key={i.id + i.size} className="flex items-center gap-gutter-md">
                     <ImagePlaceholder label="" className="h-20 w-16 shrink-0 rounded-sm border border-outline-variant" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-title text-title-md text-on-surface">{i.name}</p>
                       <p className={TAG}>{i.size} • Qty {i.qty}</p>
                     </div>
                     <span className="shrink-0 font-mono text-mono-md tabular-nums text-on-surface">
-                      ₦{i.price.toLocaleString("en-NG")}
+                      ₦{(i.price * i.qty).toLocaleString("en-NG")}
                     </span>
                   </div>
                 ))}
@@ -237,6 +233,7 @@ export default function CheckoutForm() {
 
               <button
                 type="submit"
+                disabled={!lines.length}
                 className="inline-flex w-full items-center justify-center gap-gutter-xs rounded-full bg-primary px-gutter-lg py-3.5 font-label text-label-lg text-on-primary transition duration-state-change hover:opacity-90"
               >
                 Place Order via Bumpa Checkout

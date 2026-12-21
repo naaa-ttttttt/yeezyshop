@@ -4,10 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { SIZES, type Product } from "@/lib/products";
+import { useCart } from "@/features/cart/CartContext";
 
 export default function ProductCard({ product }: { product: Product }) {
   const [size, setSize] = useState<(typeof SIZES)[number]>("EU 42");
   const href = `/products/${product.id}`;
+  const { add } = useCart();
 
   return (
     <article className="group flex h-full flex-col justify-between overflow-hidden rounded border border-outline-variant bg-surface-low transition-colors duration-state-change hover:border-primary">
@@ -49,7 +51,8 @@ export default function ProductCard({ product }: { product: Product }) {
                 key={s}
                 type="button"
                 onClick={() => setSize(s)}
-                className={`rounded-sm border px-2 py-1 font-mono text-mono-sm transition-colors duration-state-change ${
+                disabled={!product.sizes.includes(s)}
+                className={`disabled:line-through disabled:opacity-40 rounded-sm border px-2 py-1 font-mono text-mono-sm transition-colors duration-state-change ${
                   size === s
                     ? "border-transparent bg-primary text-on-primary"
                     : "border-outline-variant bg-surface text-on-surface-variant hover:text-on-surface"
@@ -65,6 +68,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <div className="flex items-center gap-gutter-xs">
             <button
               type="button"
+              onClick={() => add(product.id, size)}
               className="flex-1 rounded-full bg-primary px-gutter-md py-2.5 font-label text-label-sm text-on-primary transition duration-state-change hover:opacity-90 active:scale-[0.98]"
             >
               Add to Bag

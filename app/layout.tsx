@@ -4,6 +4,8 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ChromeGate from "@/components/layout/ChromeGate";
+import { CartProvider } from "@/features/cart/CartContext";
+import BagDrawer from "@/features/cart/BagDrawer";
 
 const playfair = Playfair({
   subsets: ["latin"],
@@ -53,6 +55,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
+        <CartProvider>
         <ChromeGate>
           <Header />
         </ChromeGate>
@@ -60,6 +63,8 @@ export default function RootLayout({
         <ChromeGate>
           <Footer />
         </ChromeGate>
+        <BagDrawer />
+        </CartProvider>
       </body>
     </html>
   );

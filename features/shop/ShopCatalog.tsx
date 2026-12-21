@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCart } from "@/features/cart/CartContext";
 import { Search, ShoppingCart } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { products, type Category } from "@/lib/products";
@@ -53,6 +55,8 @@ export default function ShopCatalog() {
   const [sort, setSort] = useState<Sort>("featured");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(9);
+  const { add } = useCart();
+  const router = useRouter();
 
   const reset = () => {
     setCat("All"); setSize("All"); setAvail("all");
@@ -241,6 +245,7 @@ export default function ShopCatalog() {
                           <button
                             type="button"
                             aria-label="Quick add to bag"
+                            onClick={() => (size === "All" ? router.push(`/products/${p.id}`) : add(p.id, size))}
                             className="grid h-10 w-10 place-items-center rounded-full border border-outline-variant text-on-surface hover:border-primary"
                           >
                             <ShoppingCart size={18} aria-hidden="true" />
