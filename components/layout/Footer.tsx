@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const NAV = [
   ["Home", "/"],
-  ["Shop All", "/#shop"],
+  ["Shop All", "/shop"],
   ["Collections", "/#collections"],
   ["About", "/#about"],
   ["Contact", "/contact"],

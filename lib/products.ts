@@ -14,23 +14,40 @@ export type Product = {
   priceUsd: number;
   inStock: boolean;
   category: Category;
+  sizes: string[];
+  releaseOrder: number;
 };
 
 export const SIZES = ["EU 40", "EU 42", "EU 43", "EU 44"] as const;
 
-const base = { priceNgn: 45000, priceUsd: 28.5, category: "YEEZY SLIDES" as Category };
+const slide = (
+  id: string,
+  name: string,
+  inStock: boolean,
+  sizes: number[],
+  releaseOrder: number,
+): Product => ({
+  id,
+  name: `Yeezy Slides '${name}'`,
+  priceNgn: 45000,
+  priceUsd: 28.5,
+  inStock,
+  category: "YEEZY SLIDES",
+  sizes: sizes.map((s) => `EU ${s}`),
+  releaseOrder,
+});
 
 export const products: Product[] = [
-  { ...base, id: "glow-green", name: "Yeezy Slides 'Glow Green'", inStock: true },
-  { ...base, id: "ochre", name: "Yeezy Slides 'Ochre'", inStock: true },
-  { ...base, id: "slate-grey", name: "Yeezy Slides 'Slate Grey'", inStock: false },
-  { ...base, id: "enflame-orange", name: "Yeezy Slides 'Enflame Orange'", inStock: true },
-  { ...base, id: "resin", name: "Yeezy Slides 'Resin' 2022", inStock: false },
-  { ...base, id: "desert-sand", name: "Yeezy Slides 'Desert Sand'", inStock: true },
-  { ...base, id: "core", name: "Yeezy Slides 'Core'", inStock: true },
-  { ...base, id: "salt", name: "Yeezy Slides 'Salt'", inStock: true },
-  { ...base, id: "soot", name: "Yeezy Slides 'Soot'", inStock: false },
-  { ...base, id: "slate-marine", name: "Yeezy Slides 'Slate Marine'", inStock: false },
-  { ...base, id: "pure", name: "Yeezy Slides 'Pure'", inStock: true },
-  { ...base, id: "azure", name: "Yeezy Slides 'Azure'", inStock: true },
+  slide("glow-green", "Glow Green", true, [40, 42, 43, 44, 45], 12),
+  slide("ochre", "Ochre", true, [40, 42, 43, 44], 11),
+  slide("slate-grey", "Slate Grey", false, [42, 43], 10),
+  slide("enflame-orange", "Enflame Orange", true, [40, 42, 44, 45], 9),
+  { ...slide("resin", "Resin", false, [42, 43], 8), name: "Yeezy Slides 'Resin' 2022" },
+  slide("desert-sand", "Desert Sand", true, [40, 42, 43, 44], 7),
+  slide("core", "Core", true, [40, 42, 43, 45], 6),
+  slide("salt", "Salt", true, [40, 42, 43, 44], 5),
+  slide("soot", "Soot", false, [42, 44], 4),
+  slide("slate-marine", "Slate Marine", false, [42, 43], 3),
+  slide("pure", "Pure", true, [40, 42, 43, 44], 2),
+  slide("azure", "Azure", true, [40, 42, 43, 44, 45], 1),
 ];
