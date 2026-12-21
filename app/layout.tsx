@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Playfair, Alata, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
 const playfair = Playfair({
   subsets: ["latin"],
@@ -50,10 +51,11 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body>
+       <body>
         <Header />
         {children}
+        <Footer />
       </body>
-    </html>
+     </html>
   );
 }
