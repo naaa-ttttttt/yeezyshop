@@ -9,7 +9,7 @@ import ThemeToggle from "./ThemeToggle";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
-  { href: "/#collections", label: "Collections" },
+  { href: "/collections/slides", label: "Collections" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -65,7 +65,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={`font-label text-label-lg transition-colors duration-state-change hover:text-primary ${
-                  pathname === link.href ? "text-on-surface" : "text-on-surface-variant"
+                  (link.href === "/" ? pathname === "/" : pathname.startsWith("/" + link.href.split("/")[1])) ? "text-on-surface" : "text-on-surface-variant"
                 }`}
               >
                 {link.label}
