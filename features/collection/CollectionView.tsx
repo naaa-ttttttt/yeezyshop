@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { PHOTOS } from "@/lib/images";
 import { COLLECTIONS, type CollectionInfo } from "@/lib/collection-pages";
 
 const SIZE_FILTERS = ["All", "EU 40", "EU 42", "EU 43", "EU 44", "EU 45"];
@@ -83,7 +84,7 @@ export default function CollectionView({ collection }: { collection: CollectionI
           </div>
           <div className="lg:col-span-5">
             <ImagePlaceholder
-              label={`${collection.label} banner`}
+              label={`${collection.label} banner`} src={PHOTOS[collection.slug]}
               className="h-[260px] w-full overflow-hidden rounded border border-outline-variant"
             />
           </div>
@@ -143,7 +144,7 @@ export default function CollectionView({ collection }: { collection: CollectionI
                 >
                   <Link href={p.href} className="block overflow-hidden">
                     <ImagePlaceholder
-                      label={p.name}
+                      label={p.name} src={PHOTOS[p.id]}
                       className="aspect-[4/5] w-full transition-transform duration-card-hover ease-card-hover group-hover:scale-105"
                     />
                   </Link>

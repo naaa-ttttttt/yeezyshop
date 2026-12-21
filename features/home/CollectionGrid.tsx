@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { PHOTOS } from "@/lib/images";
 import { COLLECTIONS } from "@/lib/collections";
 
 export default function CollectionGrid() {
@@ -40,7 +41,7 @@ export default function CollectionGrid() {
                 }`}
               >
                 <ImagePlaceholder
-                  label={collection.name}
+                  label={collection.name} src={PHOTOS[collection.slug]}
                   className="h-full w-full transition-transform duration-card-hover ease-card-hover group-hover:scale-105"
                 />
               </div>

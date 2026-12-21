@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { PHOTOS } from "@/lib/images";
 import { SIZES, type Product } from "@/lib/products";
 import { useCart } from "@/features/cart/CartContext";
 
@@ -15,7 +16,7 @@ export default function ProductCard({ product }: { product: Product }) {
     <article className="group flex h-full flex-col justify-between overflow-hidden rounded border border-outline-variant bg-surface-low transition-colors duration-state-change hover:border-primary">
       <Link href={href} className="block overflow-hidden">
         <ImagePlaceholder
-          label={product.name}
+          label={product.name} src={PHOTOS[product.id]}
           className="aspect-[4/5] w-full transition-transform duration-card-hover ease-card-hover group-hover:scale-105"
         />
       </Link>

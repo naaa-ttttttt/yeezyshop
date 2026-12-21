@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/features/cart/CartContext";
 import { Search, ShoppingCart } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { PHOTOS } from "@/lib/images";
 import { products, type Category } from "@/lib/products";
 
 const CATS: ("All" | Category)[] = [
@@ -216,7 +217,7 @@ export default function ShopCatalog() {
                   >
                     <Link href={`/products/${p.id}`} className="block overflow-hidden">
                       <ImagePlaceholder
-                        label={p.name}
+                        label={p.name} src={PHOTOS[p.id]}
                         className="aspect-[4/5] w-full transition-transform duration-card-hover ease-card-hover group-hover:scale-105"
                       />
                     </Link>

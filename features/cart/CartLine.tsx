@@ -2,6 +2,7 @@
 
 import { Minus, Plus, Trash2 } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { PHOTOS } from "@/lib/images";
 import { naira, useCart, type Line } from "./CartContext";
 
 const BTN = "grid size-9 place-items-center text-on-surface hover:text-primary";
@@ -12,7 +13,7 @@ export default function CartLine({ line }: { line: Line }) {
 
   return (
     <article className="flex gap-gutter-md rounded border border-outline-variant bg-surface-low p-gutter-md">
-      <ImagePlaceholder label="" className="h-24 w-20 shrink-0 rounded-sm" />
+      <ImagePlaceholder label="" src={PHOTOS[line.id]} className="h-24 w-20 shrink-0 rounded-sm" />
       <div className="flex min-w-0 flex-1 flex-col gap-gutter-xs">
         <p className="truncate font-title text-title-md text-on-surface">{line.name}</p>
         <p className="font-mono text-mono-sm text-on-surface-variant">

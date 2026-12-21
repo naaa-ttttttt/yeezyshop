@@ -1,4 +1,5 @@
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { IMAGES } from "@/lib/images";
 
 export default function Brand() {
   return (
@@ -8,7 +9,7 @@ export default function Brand() {
     >
       <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
         <ImagePlaceholder
-          label="Brand photo"
+          label="Ye surrounded by a circle of shoes" src={IMAGES.brand}
           className="aspect-[4/3] w-full overflow-hidden rounded border border-outline-variant lg:col-span-7"
         />
         <div className="flex flex-col gap-gutter-md lg:col-span-5">

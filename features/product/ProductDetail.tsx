@@ -13,6 +13,7 @@ import {
   Truck,
 } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { PHOTOS } from "@/lib/images";
 import { products, type Product } from "@/lib/products";
 import { useCart } from "@/features/cart/CartContext";
 
@@ -90,7 +91,7 @@ export default function ProductDetail({ product }: { product: Product }) {
             <div className="flex flex-col gap-gutter-md">
               <div className="relative overflow-hidden rounded border border-outline-variant bg-surface-low">
                 <ImagePlaceholder
-                  label={`${product.name} — ${FRAMES[frame]}`}
+                  label={`${product.name} — ${FRAMES[frame]}`} src={frame === 0 ? PHOTOS[product.id] : undefined}
                   className="aspect-[4/5] max-h-[640px] w-full"
                 />
                 <div className="absolute inset-x-gutter-md bottom-gutter-md flex items-center justify-between gap-gutter-sm">
@@ -132,7 +133,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                         : "border border-outline-variant opacity-75 hover:opacity-100"
                     }`}
                   >
-                    <ImagePlaceholder label={String(i + 1)} className="aspect-square w-full" />
+                    <ImagePlaceholder label={String(i + 1)} src={i === 0 ? PHOTOS[product.id] : undefined} className="aspect-square w-full" />
                   </button>
                 ))}
               </div>
@@ -336,7 +337,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               >
                 <Link href={`/products/${p.id}`} className="block overflow-hidden">
                   <ImagePlaceholder
-                    label={p.name}
+                    label={p.name} src={PHOTOS[p.id]}
                     className="aspect-[4/5] w-full transition-transform duration-card-hover ease-card-hover group-hover:scale-105"
                   />
                 </Link>

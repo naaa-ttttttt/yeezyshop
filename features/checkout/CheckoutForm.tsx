@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { PHOTOS } from "@/lib/images";
 import { useCart } from "@/features/cart/CartContext";
 
 const STATES = ["Lagos", "FCT Abuja", "Rivers", "Oyo", "Ogun", "Enugu", "Kano", "Other"];
@@ -203,7 +204,7 @@ export default function CheckoutForm() {
               <div className="flex flex-col gap-gutter-md">
                 {lines.map((i) => (
                   <div key={i.id + i.size} className="flex items-center gap-gutter-md">
-                    <ImagePlaceholder label="" className="h-20 w-16 shrink-0 rounded-sm border border-outline-variant" />
+                    <ImagePlaceholder label="" src={PHOTOS[i.id]} className="h-20 w-16 shrink-0 rounded-sm border border-outline-variant" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-title text-title-md text-on-surface">{i.name}</p>
                       <p className={TAG}>{i.size} • Qty {i.qty}</p>
