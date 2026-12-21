@@ -179,3 +179,20 @@ body {
 @utility duration-hero-crossfade {
   transition-duration: 900ms;
 }
+
+/* ---- eyebrow label colour: lime in dark, muted green-grey in light ---- */
+:root,
+[data-theme="dark"] {
+  --eyebrow: #b8e64b;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --eyebrow: #444936;
+  }
+}
+[data-theme="light"] {
+  --eyebrow: #444936;
+}
+@theme inline {
+  --color-eyebrow: var(--eyebrow);
+}
