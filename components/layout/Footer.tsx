@@ -1,29 +1,41 @@
 import Link from "next/link";
 
-const NAV = [
+const NAV: [string, string][] = [
   ["Home", "/"],
   ["Shop All", "/shop"],
-  ["Collections", "/#collections"],
-  ["About", "/#about"],
+  ["Collections", "/collections/slides"],
+  ["About", "/about"],
   ["Contact", "/contact"],
 ];
-const CATEGORIES = [
-  "Yeezy Slides",
-  "Yeezy 350 & 500",
-  "Yeezy 700 & 750",
-  "Yeezy Foam RNNR",
-  "Nike x Yeezy",
+const CATEGORIES: [string, string][] = [
+  ["Yeezy Slides", "/collections/slides"],
+  ["Yeezy 350 & 500", "/collections/350"],
+  ["Yeezy 700 & 750", "/collections/700"],
+  ["Yeezy Foam RNNR", "/collections/foam"],
+  ["Nike x Yeezy", "/collections/nike"],
 ];
-const SUPPORT = [
+const SUPPORT: [string, string][] = [
   ["Lagos Same-Day Dispatch", "/checkout"],
   ["EU Sizing Guide", "/contact"],
   ["Returns & Exchanges", "/contact"],
   ["Privacy & Terms", "/contact"],
 ];
 
-const LINK =
-  "font-body text-body-md text-on-surface-variant hover:text-primary";
+const LINK = "font-body text-body-md text-on-surface-variant hover:text-primary";
 const HEAD = "font-mono text-mono-sm uppercase text-on-surface";
+
+function Column({ title, links }: { title: string; links: [string, string][] }) {
+  return (
+    <div className="flex flex-col gap-gutter-sm">
+      <h3 className={HEAD}>{title}</h3>
+      {links.map(([label, href]) => (
+        <Link key={label} href={href} className={LINK}>
+          {label}
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export default function Footer() {
   return (
@@ -31,13 +43,10 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1360px] flex-col gap-gutter-xl">
         <div className="grid grid-cols-1 gap-gutter-xl sm:grid-cols-2 lg:grid-cols-5">
           <div className="flex flex-col gap-gutter-md lg:col-span-2">
-            <span className="font-display text-title-lg text-on-surface">
-              YEEZYSHOP NG
-            </span>
+            <span className="font-display text-title-lg text-on-surface">YEEZYSHOP NG</span>
             <p className="max-w-sm font-body text-body-md text-on-surface-variant">
-              Nigeria&apos;s dedicated destination for authentic Yeezy
-              footwear. Curated in Lagos with nationwide same-day and next-day
-              delivery.
+              Nigeria&apos;s dedicated destination for authentic Yeezy footwear.
+              Curated in Lagos with nationwide same-day and next-day delivery.
             </p>
             <div className="flex flex-col gap-gutter-xs font-mono text-mono-sm text-on-surface-variant">
               <span>Lagos, Nigeria</span>
@@ -45,33 +54,9 @@ export default function Footer() {
               <span>yeezyshop7@gmail.com</span>
             </div>
           </div>
-
-          <div className="flex flex-col gap-gutter-sm">
-            <h3 className={HEAD}>Navigation</h3>
-            {NAV.map(([label, href]) => (
-              <Link key={label} href={href} className={LINK}>
-                {label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-gutter-sm">
-            <h3 className={HEAD}>Categories</h3>
-            {CATEGORIES.map((c) => (
-              <Link key={c} href="/#shop" className={LINK}>
-                {c}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-gutter-sm">
-            <h3 className={HEAD}>Support &amp; Policies</h3>
-            {SUPPORT.map(([label, href]) => (
-              <Link key={label} href={href} className={LINK}>
-                {label}
-              </Link>
-            ))}
-          </div>
+          <Column title="Navigation" links={NAV} />
+          <Column title="Categories" links={CATEGORIES} />
+          <Column title="Support & Policies" links={SUPPORT} />
         </div>
 
         <div className="flex flex-col items-start justify-between gap-gutter-md border-t border-outline-variant pt-gutter-lg font-mono text-mono-sm text-on-surface-variant sm:flex-row sm:items-center">
