@@ -2,8 +2,18 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, Headset, NotebookPen, Truck } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { COLLECTIONS } from "@/lib/collection-pages";
+import { IMAGES, PHOTOS } from "@/lib/images";
+import Slideshow from "@/features/about/Slideshow";
 
 export const metadata = { title: "About — YEEZYSHOP NG" };
+
+const ABOUT_SLIDES = [
+  { src: "/images/about/damian-barczak-c5hhud9vfOU-unsplash.jpg", alt: "Yeezy Slides on their box" },
+  { src: "/images/about/richard-s-PWbGQhuLfb0-unsplash.jpg", alt: "YEEZYSHOP NG lifestyle photo" },
+  { src: "/images/about/elison-bartolomeu-32-wbfzHGDM-unsplash.jpg", alt: "YEEZYSHOP NG lifestyle photo" },
+  { src: "/images/about/raphael-renter-raphi_rawr-NMxSJ6FNbVA-unsplash.jpg", alt: "YEEZYSHOP NG lifestyle photo" },
+  { src: "/images/about/yee.jpg", alt: "YEEZYSHOP NG lifestyle photo" },
+];
 
 const EYEBROW = "font-mono text-mono-sm uppercase text-eyebrow";
 const H2 = "font-display text-headline-lg text-on-surface";
@@ -45,7 +55,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="lg:col-span-6">
-            <ImagePlaceholder label="About hero photo" className="h-[460px] w-full overflow-hidden rounded border border-outline-variant" />
+            <Slideshow slides={ABOUT_SLIDES} className="h-[520px] w-full rounded border border-outline-variant" />
           </div>
         </div>
       </section>
@@ -87,7 +97,7 @@ export default function AboutPage() {
       <section className="border-b border-outline-variant px-gutter-md py-section lg:px-page-margin">
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <ImagePlaceholder label="Slides lineup photo" className="h-[420px] w-full overflow-hidden rounded border border-outline-variant" />
+            <ImagePlaceholder label="Slides lineup photo" src={IMAGES.hero} className="h-[420px] w-full overflow-hidden rounded border border-outline-variant" />
           </div>
           <div className="flex flex-col gap-gutter-md lg:col-span-5">
             <span className={EYEBROW}>Product Philosophy</span>
@@ -121,7 +131,7 @@ export default function AboutPage() {
                 href={`/collections/${c.slug}`}
                 className="overflow-hidden rounded border border-outline-variant bg-surface transition-colors duration-state-change hover:border-primary"
               >
-                <ImagePlaceholder label={c.label} className="h-32 w-full" />
+                <ImagePlaceholder label={c.label} src={PHOTOS[c.slug]} className="h-32 w-full" />
                 <div className="p-gutter-sm">
                   <span className="block truncate font-title text-title-md text-on-surface">
                     {c.label.replace("Yeezy ", "")}
