@@ -1,3 +1,5 @@
+import { PRODUCT_PHOTOS } from "./product-photos";
+
 export const IMAGES = {
   hero: "/images/hero.png",
   brand: "/images/shoe-circle.png",
@@ -11,9 +13,13 @@ export const IMAGES = {
   c750: "/images/collections/750.png",
 };
 
+// each product's main photo (first in its list)
+const productFirstPhotos = Object.fromEntries(
+  Object.entries(PRODUCT_PHOTOS).map(([id, list]) => [id, list[0]]),
+);
+
 // product id or collection slug to photo
 export const PHOTOS: Record<string, string | undefined> = {
-  "glow-green": IMAGES.glowGreen,
   slides: IMAGES.glowGreen,
   nike: IMAGES.nike,
   "nike-air-yeezy": IMAGES.nike,
@@ -22,4 +28,5 @@ export const PHOTOS: Record<string, string | undefined> = {
   "700": IMAGES.c700,
   foam: IMAGES.cFoam,
   "750": IMAGES.c750,
+  ...productFirstPhotos,
 };
