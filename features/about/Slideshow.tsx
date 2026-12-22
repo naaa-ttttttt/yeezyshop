@@ -8,7 +8,7 @@ type Slide = { src: string; alt: string };
 export default function Slideshow({
   slides,
   className = "",
-  interval = 5000,
+  interval = 2000,
 }: {
   slides: Slide[];
   className?: string;
