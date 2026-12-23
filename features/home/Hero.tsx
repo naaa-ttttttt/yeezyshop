@@ -1,6 +1,15 @@
 import Button from "@/components/ui/Button";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import Slideshow from "@/features/about/Slideshow";
 import { IMAGES } from "@/lib/images";
+
+const HERO_SLIDES = [
+  { src: IMAGES.hero, alt: "Ye arranging rows of Yeezy Slides" },
+  { src: "/images/about/damian-barczak-c5hhud9vfOU-unsplash.jpg", alt: "Yeezy Slides on their box" },
+  { src: "/images/about/richard-s-PWbGQhuLfb0-unsplash.jpg", alt: "YEEZYSHOP NG lifestyle photo" },
+  { src: "/images/about/elison-bartolomeu-32-wbfzHGDM-unsplash.jpg", alt: "YEEZYSHOP NG lifestyle photo" },
+  { src: "/images/about/raphael-renter-raphi_rawr-NMxSJ6FNbVA-unsplash.jpg", alt: "YEEZYSHOP NG lifestyle photo" },
+  { src: "/images/about/yee.jpg", alt: "YEEZYSHOP NG lifestyle photo" },
+];
 
 const HEADLINE = ["YE'S SIGNATURE", "STYLE,", "DELIVERED."];
 
@@ -47,12 +56,9 @@ export default function Hero() {
         </div>
 
         <div className="hero-wipe relative min-h-[420px] overflow-hidden lg:col-span-7 lg:min-h-[600px]">
-          <ImagePlaceholder
-            label="Ye arranging rows of Yeezy Slides"
-            src={IMAGES.hero}
-            eager
-            className="hero-zoom absolute inset-0 h-full w-full"
-          />
+          <div className="hero-zoom absolute inset-0">
+            <Slideshow slides={HERO_SLIDES} interval={3000} className="h-full w-full" />
+          </div>
         </div>
       </div>
     </section>
