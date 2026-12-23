@@ -214,7 +214,7 @@ export default function ShopCatalog() {
                 {shown.map((p, i) => (<Reveal key={p.id} delay={(i % 3) * 80} className="h-full">
                   <article
                     key={p.id}
-                    className="group flex h-full flex-col justify-between overflow-hidden rounded border border-outline-variant bg-surface-low transition-colors duration-state-change hover:border-primary"
+                    className="group flex h-full flex-col justify-between overflow-hidden rounded border border-outline-variant bg-surface-low transition-[border-color,translate,box-shadow] duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-18px_color-mix(in_srgb,var(--color-primary)_40%,transparent)]"
                   >
                     <Link href={`/products/${p.id}`} className="block overflow-hidden">
                       <ImagePlaceholder
@@ -280,7 +280,7 @@ export default function ShopCatalog() {
                 <button
                   type="button"
                   onClick={() => setLimit((l) => l + 4)}
-                  className="rounded-full border border-outline-variant bg-surface-low px-gutter-xl py-3 font-label text-label-lg text-on-surface transition-colors duration-state-change hover:border-primary"
+                  className="rounded-full border border-outline-variant bg-surface-low px-gutter-xl py-3 font-label text-label-lg text-on-surface transition-[border-color,translate,box-shadow] duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-18px_color-mix(in_srgb,var(--color-primary)_40%,transparent)]"
                 >
                   Load More Pairs
                 </button>

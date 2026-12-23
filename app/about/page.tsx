@@ -20,7 +20,7 @@ const H2 = "font-display text-headline-lg text-on-surface";
 const BTN_P =
   "inline-flex items-center gap-gutter-xs rounded-full bg-primary px-gutter-xl py-3.5 font-label text-label-lg text-on-primary transition duration-state-change hover:opacity-90";
 const BTN_S =
-  "inline-flex items-center rounded-full border border-outline-variant bg-surface-low px-gutter-xl py-3.5 font-label text-label-lg text-on-surface transition-colors duration-state-change hover:border-primary";
+  "inline-flex items-center rounded-full border border-outline-variant bg-surface-low px-gutter-xl py-3.5 font-label text-label-lg text-on-surface transition-[border-color,translate,box-shadow] duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-18px_color-mix(in_srgb,var(--color-primary)_40%,transparent)]";
 
 const PROMISES = [
   { Icon: BadgeCheck, title: "Pair-by-Pair Inspection", text: "Every pair is checked for finishing, sizing accuracy, and packaging condition in Lagos before it leaves our hands." },
@@ -129,7 +129,7 @@ export default function AboutPage() {
               <Link
                 key={c.slug}
                 href={`/collections/${c.slug}`}
-                className="overflow-hidden rounded border border-outline-variant bg-surface transition-colors duration-state-change hover:border-primary"
+                className="overflow-hidden rounded border border-outline-variant bg-surface transition-[border-color,translate,box-shadow] duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-primary hover:shadow-[0_18px_40px_-18px_color-mix(in_srgb,var(--color-primary)_40%,transparent)]"
               >
                 <ImagePlaceholder label={c.label} src={PHOTOS[c.slug]} className="h-32 w-full" />
                 <div className="p-gutter-sm">
