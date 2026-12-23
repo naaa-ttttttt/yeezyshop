@@ -37,6 +37,7 @@ export default function Reveal({
   return (
     <div
       ref={ref}
+      data-reveal
       style={{ transitionDelay: `${delay}ms` }}
       className={`transition-[opacity,translate] duration-surface-enter ease-surface-enter ${
         shown ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
