@@ -26,7 +26,7 @@ export default function CollectionGrid() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 items-stretch gap-gutter-md sm:gap-gutter-lg lg:grid-cols-4">
           {COLLECTIONS.map((collection, index) => (
             <Link
               key={collection.slug}

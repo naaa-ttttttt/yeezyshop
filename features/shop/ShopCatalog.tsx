@@ -209,7 +209,7 @@ export default function ShopCatalog() {
 
           <div className="flex flex-col gap-gutter-xl lg:col-span-9">
             {shown.length ? (
-              <div className="grid grid-cols-1 items-stretch gap-gutter-xl sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-2 items-stretch gap-gutter-md sm:gap-gutter-xl xl:grid-cols-3">
                 {shown.map((p) => (
                   <article
                     key={p.id}

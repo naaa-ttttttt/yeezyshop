@@ -136,7 +136,7 @@ export default function CollectionView({ collection }: { collection: CollectionI
       <section className="px-gutter-md py-section lg:px-page-margin">
         <div className="mx-auto max-w-[1360px]">
           {shown.length ? (
-            <div className="grid grid-cols-1 items-stretch gap-gutter-xl sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 items-stretch gap-gutter-md sm:gap-gutter-xl lg:grid-cols-3">
               {shown.map((p) => (
                 <article
                   key={p.id}

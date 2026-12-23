@@ -329,7 +329,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               View All Slides →
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-gutter-md sm:gap-gutter-lg lg:grid-cols-4">
             {related.map((p) => (
               <article
                 key={p.id}

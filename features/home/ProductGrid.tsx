@@ -82,7 +82,7 @@ export default function ProductGrid() {
           </div>
 
           {shown.length ? (
-            <div className="grid grid-cols-1 items-stretch gap-gutter-xl sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 items-stretch gap-gutter-md sm:gap-gutter-xl lg:grid-cols-4">
               {shown.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
