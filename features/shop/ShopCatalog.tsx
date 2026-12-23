@@ -1,4 +1,5 @@
 "use client";
+import Reveal from "@/animation/Reveal";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -210,7 +211,7 @@ export default function ShopCatalog() {
           <div className="flex flex-col gap-gutter-xl lg:col-span-9">
             {shown.length ? (
               <div className="grid grid-cols-2 items-stretch gap-gutter-md sm:gap-gutter-xl xl:grid-cols-3">
-                {shown.map((p) => (
+                {shown.map((p, i) => (<Reveal key={p.id} delay={(i % 3) * 80} className="h-full">
                   <article
                     key={p.id}
                     className="group flex h-full flex-col justify-between overflow-hidden rounded border border-outline-variant bg-surface-low transition-colors duration-state-change hover:border-primary"
@@ -261,7 +262,7 @@ export default function ShopCatalog() {
                         </Link>
                       )}
                     </div>
-                  </article>
+                  </article></Reveal>
                 ))}
               </div>
             ) : (

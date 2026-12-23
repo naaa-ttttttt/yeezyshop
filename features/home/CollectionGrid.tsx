@@ -1,3 +1,4 @@
+import Reveal from "@/animation/Reveal";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
@@ -27,7 +28,7 @@ export default function CollectionGrid() {
         </div>
 
         <div className="grid grid-cols-2 items-stretch gap-gutter-md sm:gap-gutter-lg lg:grid-cols-4">
-          {COLLECTIONS.map((collection, index) => (
+          {COLLECTIONS.map((collection, index) => (<Reveal key={collection.slug} delay={(index % 4) * 80} className={`h-full ${collection.featured ? "lg:col-span-2" : ""}`}>
             <Link
               key={collection.slug}
               href={`/collections/${collection.slug}`}
@@ -72,7 +73,7 @@ export default function CollectionGrid() {
                   className="shrink-0 transition-transform duration-state-change group-hover:translate-x-1"
                 />
               </div>
-            </Link>
+            </Link></Reveal>
           ))}
         </div>
       </div>

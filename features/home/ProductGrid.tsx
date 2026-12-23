@@ -1,4 +1,5 @@
 "use client";
+import Reveal from "@/animation/Reveal";
 
 import { useState } from "react";
 import { Check } from "lucide-react";
@@ -83,8 +84,8 @@ export default function ProductGrid() {
 
           {shown.length ? (
             <div className="grid grid-cols-2 items-stretch gap-gutter-md sm:gap-gutter-xl lg:grid-cols-4">
-              {shown.map((p) => (
-                <ProductCard key={p.id} product={p} />
+              {shown.map((p, i) => (
+                <Reveal key={p.id} delay={(i % 4) * 80} className="h-full"><ProductCard product={p} /></Reveal>
               ))}
             </div>
           ) : (

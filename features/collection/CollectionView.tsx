@@ -1,4 +1,5 @@
 "use client";
+import Reveal from "@/animation/Reveal";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -137,7 +138,7 @@ export default function CollectionView({ collection }: { collection: CollectionI
         <div className="mx-auto max-w-[1360px]">
           {shown.length ? (
             <div className="grid grid-cols-2 items-stretch gap-gutter-md sm:gap-gutter-xl lg:grid-cols-3">
-              {shown.map((p) => (
+              {shown.map((p, i) => (<Reveal key={p.id} delay={(i % 3) * 80} className="h-full">
                 <article
                   key={p.id}
                   className="group flex h-full flex-col justify-between overflow-hidden rounded border border-outline-variant bg-surface-low transition-colors duration-state-change hover:border-primary"
@@ -173,7 +174,7 @@ export default function CollectionView({ collection }: { collection: CollectionI
                       {p.priceNgn === null ? "Request This Pair" : "View Product"}
                     </Link>
                   </div>
-                </article>
+                </article></Reveal>
               ))}
             </div>
           ) : (
