@@ -4,52 +4,52 @@
    data-theme="dark|light" overrides both (for the toggle later). */
 :root,
 [data-theme="dark"] {
-  --primary: #b8e64b;
-  --on-primary: #07140d;
-  --secondary: #17271c;
-  --on-secondary: #f4f3ec;
-  --surface: #07140d;
-  --surface-low: #101e15;
-  --surface-mid: #17271c;
-  --surface-high: #203326;
-  --on-surface: #f4f3ec;
-  --on-surface-variant: #bbcabf;
-  --outline: #85948a;
-  --outline-variant: #26332b;
+  --primary: #d97757;
+  --on-primary: #1a130f;
+  --secondary: #2e231b;
+  --on-secondary: #f7efe3;
+  --surface: #1a130f;
+  --surface-low: #241b15;
+  --surface-mid: #2e231b;
+  --surface-high: #3a2c22;
+  --on-surface: #f7efe3;
+  --on-surface-variant: #d2bfa8;
+  --outline: #9c8775;
+  --outline-variant: #433328;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --primary: #667b36;
+    --primary: #a4502f;
     --on-primary: #ffffff;
-    --secondary: #e8ebdd;
-    --on-secondary: #172019;
-    --surface: #f3f2e8;
+    --secondary: #ead9c0;
+    --on-secondary: #2b1d14;
+    --surface: #f5ecdf;
     --surface-low: #ffffff;
-    --surface-mid: #e8ebdd;
-    --surface-high: #dde2cf;
-    --on-surface: #172019;
-    --on-surface-variant: #444936;
-    --outline: #747964;
-    --outline-variant: #d5dac6;
+    --surface-mid: #ead9c0;
+    --surface-high: #dfc8a8;
+    --on-surface: #2b1d14;
+    --on-surface-variant: #5e4636;
+    --outline: #8a7260;
+    --outline-variant: #dcc6a8;
     color-scheme: light;
   }
 }
 
 [data-theme="light"] {
-  --primary: #667b36;
+  --primary: #a4502f;
   --on-primary: #ffffff;
-  --secondary: #e8ebdd;
-  --on-secondary: #172019;
-  --surface: #f3f2e8;
+  --secondary: #ead9c0;
+  --on-secondary: #2b1d14;
+  --surface: #f5ecdf;
   --surface-low: #ffffff;
-  --surface-mid: #e8ebdd;
-  --surface-high: #dde2cf;
-  --on-surface: #172019;
-  --on-surface-variant: #444936;
-  --outline: #747964;
-  --outline-variant: #d5dac6;
+  --surface-mid: #ead9c0;
+  --surface-high: #dfc8a8;
+  --on-surface: #2b1d14;
+  --on-surface-variant: #5e4636;
+  --outline: #8a7260;
+  --outline-variant: #dcc6a8;
   color-scheme: light;
 }
 
@@ -67,8 +67,8 @@
   --color-outline: var(--outline);
   --color-outline-variant: var(--outline-variant);
 
-  --color-lime-accent: #b8e64b;
-  --color-olive-accent: #667b36;
+  --color-lime-accent: #d97757;
+  --color-olive-accent: #a4502f;
   --color-error: #ba1a1a;
   --color-success: #2e6f40;
 
@@ -183,15 +183,15 @@ body {
 /* ---- eyebrow label colour: lime in dark, muted green-grey in light ---- */
 :root,
 [data-theme="dark"] {
-  --eyebrow: #b8e64b;
+  --eyebrow: #d97757;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --eyebrow: #444936;
+    --eyebrow: #5e4636;
   }
 }
 [data-theme="light"] {
-  --eyebrow: #444936;
+  --eyebrow: #5e4636;
 }
 @theme inline {
   --color-eyebrow: var(--eyebrow);
