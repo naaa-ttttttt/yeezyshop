@@ -1,4 +1,5 @@
 import Hero from "@/features/home/Hero";
+import SideStory from "@/features/home/SideStory";
 import Shoe3D from "@/features/home/Shoe3D";
 import CollectionGrid from "@/features/home/CollectionGrid";
 import ProductGrid from "@/features/home/ProductGrid";
@@ -11,6 +12,7 @@ export default function Home() {
     <main>
       <Hero />
       <Shoe3D />
+      <SideStory />
       <CollectionGrid />
       <ProductGrid />
       <Brand />

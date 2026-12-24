@@ -1,63 +1,67 @@
 "use client";
 
-import { RefObject, Suspense, useRef } from "react";
+import Link from "next/link";
+import { RefObject, Suspense, useEffect, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
-import type { Group } from "three";
+import { Center, Resize, useGLTF } from "@react-three/drei";
+import { Group, Mesh, MeshStandardMaterial } from "three";
 
-const PHOTOS = ["glow-green", "resin", "slate-grey", "ochre", "azure", "soot"].map(
-  (name) => `/images/products/${name}.jpeg`,
-);
-const STEP = (Math.PI * 2) / PHOTOS.length;
-const RADIUS = 3;
+import WaveLines from "./WaveLines";
 
-// places the photos in a ring and turns it as the visitor scrolls
-function Ring({ section }: { section: RefObject<HTMLElement | null> }) {
+const COLOR = "#d9d2c7";
+
+// colors the shoe and turns it as the visitor scrolls
+function Shoe({ section, cover }: { section: RefObject<HTMLElement | null>; cover: RefObject<HTMLDivElement | null> }) {
   const group = useRef<Group>(null);
-  const textures = useTexture(PHOTOS);
-  const screenWidth = useThree((state) => state.viewport.width);
-  const scale = Math.min(1, screenWidth / 5);
+  const { scene } = useGLTF("/models/shoe.glb");
+  const width = useThree((state) => state.viewport.width);
+
+  useEffect(() => {
+    const material = new MeshStandardMaterial({ color: COLOR, roughness: 0.8 });
+    scene.traverse((part) => {
+      if (part instanceof Mesh) part.material = material;
+    });
+  }, [scene]);
 
   useFrame(() => {
     if (!section.current || !group.current) return;
     const box = section.current.getBoundingClientRect();
-    const distance = box.height - window.innerHeight;
-    const progress = Math.min(Math.max(-box.top / distance, 0), 1);
-    group.current.rotation.y = -progress * STEP * (PHOTOS.length - 1);
+    const progress = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1);
+    if (cover.current) cover.current.style.translate = `0 ${-Math.min(progress / 0.25, 1) * 120}%`;
+    group.current.rotation.set(Math.sin(progress * Math.PI) * 0.8, progress * Math.PI * 2, 0);
   });
 
   return (
-    <group ref={group} scale={scale}>
-      {textures.map((texture, i) => {
-        const image = texture.image as HTMLImageElement;
-        const height = 2.2 * (image.height / image.width);
-        const angle = i * STEP;
-        return (
-          <mesh
-            key={PHOTOS[i]}
-            position={[Math.sin(angle) * RADIUS, 0, Math.cos(angle) * RADIUS]}
-            rotation={[0, angle, 0]}
-          >
-            <planeGeometry args={[2.2, height]} />
-            <meshBasicMaterial map={texture} toneMapped={false} />
-          </mesh>
-        );
-      })}
+    <group ref={group} scale={Math.min(1, width / 4)}>
+      <Resize scale={3}>
+        <Center>
+          <primitive object={scene} />
+        </Center>
+      </Resize>
     </group>
   );
 }
 
 export default function Shoe3D() {
   const section = useRef<HTMLElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
 
   return (
-    <section ref={section} className="h-[300vh] border-b border-outline-variant">
-      <div className="sticky top-0 h-screen">
-        <Canvas camera={{ position: [0, 0, 7], fov: 40 }} dpr={[1, 1.5]}>
-          <Suspense fallback={null}>
-            <Ring section={section} />
-          </Suspense>
-        </Canvas>
+    <section ref={section} className="h-[300vh] border-b border-outline-variant bg-surface">
+      <div className="sticky top-0 flex h-screen flex-col items-center justify-between overflow-hidden py-section">
+        <WaveLines />
+        <div ref={cover} className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-b-[50%] border-b-2 border-[#b8944f] bg-black font-display text-display-lg-mobile text-white lg:text-display-xl">YEEZYSHOP NG</div>
+        <h2 className="font-display text-display-lg-mobile lg:text-display-xl">Every angle.</h2>
+        <div className="relative min-h-0 w-full flex-1">
+          <Canvas camera={{ position: [0, 0, 6], fov: 40 }} dpr={[1, 1.5]}>
+            <ambientLight intensity={0.7} />
+            <directionalLight position={[4, 5, 3]} intensity={1.8} />
+            <Suspense fallback={null}>
+              <Shoe section={section} cover={cover} />
+            </Suspense>
+          </Canvas>
+        </div>
+        <Link href="/shop" className="rounded-full bg-primary px-gutter-xl py-3 text-on-primary">Shop Now</Link>
       </div>
     </section>
   );
