@@ -14,6 +14,7 @@ export default function ScrollReveal() {
       document.querySelectorAll<HTMLElement>("section, footer"),
     )
       .filter((el) => !el.querySelector("[data-reveal]"))
+      .filter((el) => !el.hasAttribute("data-no-reveal"))
       .filter((el) => el.getBoundingClientRect().top > vh * 0.9);
 
     targets.forEach((el) => {

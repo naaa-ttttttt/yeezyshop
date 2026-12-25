@@ -47,7 +47,7 @@ export default function Shoe3D() {
   const cover = useRef<HTMLDivElement>(null);
 
   return (
-    <section ref={section} className="h-[300vh] border-b border-outline-variant bg-surface">
+    <section data-no-reveal ref={section} className="h-[300vh] border-b border-outline-variant bg-surface">
       <div className="sticky top-0 flex h-screen flex-col items-center justify-between overflow-hidden py-section">
         <WaveLines />
         <div ref={cover} className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-b-[50%] border-b-2 border-[#b8944f] bg-black font-display text-display-lg-mobile text-white lg:text-display-xl">YEEZYSHOP NG</div>

@@ -30,7 +30,7 @@ export default function SideStory() {
   }, []);
 
   return (
-    <section ref={section} className="h-[400vh] bg-black text-white">
+    <section data-no-reveal ref={section} className="h-[400vh] bg-black text-white">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         <WaveLines />
         <div ref={track} className="relative flex w-max gap-gutter-xl px-page-margin">
