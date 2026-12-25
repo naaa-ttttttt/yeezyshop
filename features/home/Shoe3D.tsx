@@ -31,9 +31,14 @@ function Shoe({ section, cover }: { section: RefObject<HTMLElement | null>; cove
     const progress = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1);
     if (cover.current) cover.current.style.translate = `0 ${-Math.min(progress / 0.25, 1) * 120}%`;
     group.current.rotation.set(Math.sin(progress * Math.PI) * 0.8, progress * Math.PI * 2, 0);
+    group.current.position.y = Math.sin(performance.now() / 900) * 0.12;
     group.current.scale.setScalar(Math.min(1, width / 4) * (1 + 0.35 * Math.sin(progress * Math.PI * 2) ** 2));
     const title = document.getElementById("shoe-title");
-    if (title) title.textContent = ["Every angle.", "Look closer.", "Same-day Lagos."][Math.min(Math.floor(progress * 3), 2)];
+    const text = ["Every angle.", "Look closer.", "Same-day Lagos."][Math.min(Math.floor(progress * 3), 2)];
+    if (title && title.textContent !== text) {
+      title.textContent = text;
+      title.animate([{ opacity: 0, translate: "0 40px" }, { opacity: 1, translate: "0 0" }], 500);
+    }
   });
 
   return (

@@ -36,7 +36,7 @@ export default function SideStory() {
         <div ref={track} className="relative flex w-max gap-gutter-xl px-page-margin">
           {COLLECTIONS.map((collection) => (
             <Link key={collection.slug} href={`/collections/${collection.slug}`}
-              className="flex h-[65vh] w-[75vw] shrink-0 flex-col border border-[#d4af37] bg-black lg:w-[36vw]">
+              className="flex transition-transform duration-500 hover:-translate-y-4 h-[65vh] w-[75vw] shrink-0 flex-col border border-[#d4af37] bg-black lg:w-[36vw]">
               <div className="min-h-0 flex-1 overflow-hidden">
                 <ImagePlaceholder label={collection.name} src={PHOTOS[collection.slug]} className="h-full w-full" />
               </div>

@@ -57,6 +57,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
+        <div className="scroll-bar" aria-hidden="true" />
         <SmoothScroll />
         <ScrollReveal />
         <CartProvider>
