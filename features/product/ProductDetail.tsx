@@ -13,11 +13,11 @@ import {
   Truck,
 } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import { PRODUCT_PHOTOS } from "@/lib/product-photos";
 import { PHOTOS } from "@/lib/images";
 import { products, type Product } from "@/lib/products";
 import { useCart } from "@/features/cart/CartContext";
 
-const FRAMES = ["Studio View", "Profile Detail", "Outsole Detail", "Colourway Archive"];
 
 const SIZES = [
   { label: "EU 40", out: false },
@@ -36,18 +36,6 @@ const SPECS = [
   ["Authentication & Dispatch", "Lagos Inspected • Same-Day"],
 ];
 
-const REVIEWS = [
-  {
-    who: "Tunde A. • Lekki",
-    text: "Ordered EU 43 (I'm usually 42) and it fits spot on. Arrived same day in Lekki Phase 1 with original box.",
-    size: "EU 43",
-  },
-  {
-    who: "Chisom O. • Abuja",
-    text: "Colour pops even better in person. Super light and comfortable for daily errands.",
-    size: "EU 40",
-  },
-];
 
 const EYEBROW = "font-mono text-mono-sm uppercase text-eyebrow";
 const SECTION = "flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg";
@@ -57,6 +45,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [size, setSize] = useState("EU 42");
   const [qty, setQty] = useState(1);
   const { add } = useCart();
+  const photos = PRODUCT_PHOTOS[product.id] ?? [];
 
   const short = product.name.replace("Yeezy Slides ", "").replace(/'/g, "");
   const total = product.priceNgn * qty;
@@ -65,7 +54,7 @@ export default function ProductDetail({ product }: { product: Product }) {
     .slice(0, 4);
 
   const step = (n: number) =>
-    setFrame((f) => (f + n + FRAMES.length) % FRAMES.length);
+    setFrame((f) => (f + n + photos.length) % photos.length);
 
   return (
     <main>
@@ -91,12 +80,12 @@ export default function ProductDetail({ product }: { product: Product }) {
             <div className="flex flex-col gap-gutter-md">
               <div className="relative overflow-hidden rounded border border-outline-variant bg-surface-low">
                 <ImagePlaceholder
-                  label={`${product.name} — ${FRAMES[frame]}`} src={frame === 0 ? PHOTOS[product.id] : undefined}
+                  label={product.name} src={photos[frame]}
                   className="aspect-[4/5] max-h-[640px] w-full"
                 />
                 <div className="absolute inset-x-gutter-md bottom-gutter-md flex items-center justify-between gap-gutter-sm">
                   <span className="rounded-sm border border-outline-variant bg-surface/90 px-gutter-sm py-1 font-mono text-mono-sm tabular-nums text-on-surface-variant">
-                    Frame 0{frame + 1} / 04 • {FRAMES[frame]}
+                    Photo {frame + 1} / {photos.length}
                   </span>
                   <div className="flex items-center gap-gutter-xs">
                     <button
@@ -119,13 +108,13 @@ export default function ProductDetail({ product }: { product: Product }) {
                 </div>
               </div>
 
-              <div className="grid max-w-md grid-cols-4 gap-gutter-sm">
-                {FRAMES.map((f, i) => (
+              <div className="grid max-w-md grid-cols-5 gap-gutter-sm">
+                {photos.map((photo, i) => (
                   <button
-                    key={f}
+                    key={photo}
                     type="button"
                     onClick={() => setFrame(i)}
-                    aria-label={f}
+                    aria-label={`Photo ${i + 1}`}
                     aria-current={i === frame}
                     className={`overflow-hidden rounded ${
                       i === frame
@@ -133,7 +122,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                         : "border border-outline-variant opacity-75 hover:opacity-100"
                     }`}
                   >
-                    <ImagePlaceholder label={String(i + 1)} src={i === 0 ? PHOTOS[product.id] : undefined} className="aspect-square w-full" />
+                    <ImagePlaceholder label={String(i + 1)} src={photo} className="aspect-square w-full" />
                   </button>
                 ))}
               </div>
@@ -169,31 +158,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               </div>
             </div>
 
-            {/* Reviews */}
-            <div className={SECTION}>
-              <span className={EYEBROW}>Verified Reviews</span>
-              <h2 className="font-display text-headline-md text-on-surface">
-                4.9 ★ from 24 Lagos &amp; Abuja buyers
-              </h2>
-              <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
-                {REVIEWS.map((r) => (
-                  <article
-                    key={r.who}
-                    className="flex flex-col gap-gutter-sm rounded border border-outline-variant bg-surface-low p-gutter-md"
-                  >
-                    <div className="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
-                      <span>{r.who}</span>
-                      <span>★★★★★</span>
-                    </div>
-                    <p className="font-body text-body-md text-on-surface">“{r.text}”</p>
-                    <span className="font-mono text-mono-sm text-on-surface-variant">
-                      Purchased: {r.size}
-                    </span>
-                  </article>
-                ))}
-              </div>
             </div>
-          </div>
 
           {/* RIGHT: purchase panel */}
           <aside className="flex flex-col gap-gutter-lg rounded border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">

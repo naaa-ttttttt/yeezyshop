@@ -7,7 +7,6 @@ import ChromeGate from "@/components/layout/ChromeGate";
 import { CartProvider } from "@/features/cart/CartContext";
 import BagDrawer from "@/features/cart/BagDrawer";
 import SmoothScroll from "@/animation/SmoothScroll";
-import ScrollReveal from "@/animation/ScrollReveal";
 
 const playfair = Playfair({
   subsets: ["latin"],
@@ -59,7 +58,6 @@ export default function RootLayout({
       <body>
         <div className="scroll-bar" aria-hidden="true" />
         <SmoothScroll />
-        <ScrollReveal />
         <CartProvider>
         <ChromeGate>
           <Header />
