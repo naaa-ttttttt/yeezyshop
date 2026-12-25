@@ -8,6 +8,8 @@ import { Group, Mesh, MeshStandardMaterial } from "three";
 
 import WaveLines from "./WaveLines";
 
+import Floaters from "./Floaters";
+
 const COLOR = "#d9d2c7";
 
 // colors the shoe and turns it as the visitor scrolls
@@ -29,6 +31,9 @@ function Shoe({ section, cover }: { section: RefObject<HTMLElement | null>; cove
     const progress = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1);
     if (cover.current) cover.current.style.translate = `0 ${-Math.min(progress / 0.25, 1) * 120}%`;
     group.current.rotation.set(Math.sin(progress * Math.PI) * 0.8, progress * Math.PI * 2, 0);
+    group.current.scale.setScalar(Math.min(1, width / 4) * (1 + 0.35 * Math.sin(progress * Math.PI * 2) ** 2));
+    const title = document.getElementById("shoe-title");
+    if (title) title.textContent = ["Every angle.", "Look closer.", "Same-day Lagos."][Math.min(Math.floor(progress * 3), 2)];
   });
 
   return (
@@ -51,12 +56,13 @@ export default function Shoe3D() {
       <div className="sticky top-0 flex h-screen flex-col items-center justify-between overflow-hidden py-section">
         <WaveLines />
         <div ref={cover} className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-b-[50%] border-b-2 border-[#b8944f] bg-black font-display text-display-lg-mobile text-white lg:text-display-xl">YEEZYSHOP NG</div>
-        <h2 className="font-display text-display-lg-mobile lg:text-display-xl">Every angle.</h2>
+        <h2 id="shoe-title" className="font-display text-display-lg-mobile lg:text-display-xl">Every angle.</h2>
         <div className="relative min-h-0 w-full flex-1">
           <Canvas camera={{ position: [0, 0, 6], fov: 40 }} dpr={[1, 1.5]}>
             <ambientLight intensity={0.7} />
             <directionalLight position={[4, 5, 3]} intensity={1.8} />
             <Suspense fallback={null}>
+              <Floaters />
               <Shoe section={section} cover={cover} />
             </Suspense>
           </Canvas>
