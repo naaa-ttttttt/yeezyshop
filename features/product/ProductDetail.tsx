@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -46,6 +46,13 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const { add } = useCart();
   const photos = PRODUCT_PHOTOS[product.id] ?? [];
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || photos.length < 2) return;
+    const timer = setTimeout(() => setFrame((frame + 1) % photos.length), 1500);
+    return () => clearTimeout(timer);
+  }, [frame, paused, photos.length]);
 
   const short = product.name.replace("Yeezy Slides ", "").replace(/'/g, "");
   const total = product.priceNgn * qty;
@@ -78,7 +85,7 @@ export default function ProductDetail({ product }: { product: Product }) {
           <div className="flex flex-col gap-section lg:col-span-7">
             {/* Viewer */}
             <div className="flex flex-col gap-gutter-md">
-              <div className="relative overflow-hidden rounded border border-outline-variant bg-surface-low">
+              <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} className="relative overflow-hidden rounded border border-outline-variant bg-surface-low">
                 <ImagePlaceholder
                   label={product.name} src={photos[frame]}
                   className="aspect-[4/5] max-h-[640px] w-full"
