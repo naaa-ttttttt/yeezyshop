@@ -57,10 +57,9 @@ export default function ThemeToggle() {
       type="button"
       onClick={() => saveMode(NEXT_MODE[mode])}
       aria-label={`Theme: ${mode}. Click to change.`}
-      className="inline-flex items-center gap-gutter-xs font-mono text-mono-sm uppercase transition-opacity duration-state-change hover:opacity-80"
+      className="inline-flex size-10 items-center justify-center rounded-full border border-outline-variant bg-surface-low text-on-surface hover:border-primary"
     >
-      <Icon size={14} aria-hidden="true" />
-      {mode}
+      <Icon size={18} aria-hidden="true" />
     </button>
   );
 }

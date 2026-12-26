@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair, Alata, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
+import DriftingDots from "@/components/ui/DriftingDots";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
+import BackToTop from "@/components/layout/BackToTop";
+import MobileTabBar from "@/components/layout/MobileTabBar";
 import ChromeGate from "@/components/layout/ChromeGate";
 import { CartProvider } from "@/features/cart/CartContext";
 import BagDrawer from "@/features/cart/BagDrawer";
@@ -57,6 +61,7 @@ export default function RootLayout({
       </head>
       <body>
         <div className="scroll-bar" aria-hidden="true" />
+        <DriftingDots />
         <SmoothScroll />
         <CartProvider>
         <ChromeGate>
@@ -65,6 +70,9 @@ export default function RootLayout({
         {children}
         <ChromeGate>
           <Footer />
+          <WhatsAppButton />
+          <BackToTop />
+          <MobileTabBar />
         </ChromeGate>
         <BagDrawer />
         </CartProvider>

@@ -35,28 +35,17 @@ export default function Header() {
 
   return (
     <>
-      <div className="border-b border-outline-variant bg-surface-mid px-gutter-md py-gutter-sm lg:px-page-margin">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-gutter-md">
-          <span className="truncate font-mono text-mono-sm text-on-surface-variant">
-            LAGOS SAME-DAY DISPATCH • NATIONWIDE DELIVERY
-          </span>
-          <div className="shrink-0">
-            <ThemeToggle />
-          </div>
-        </div>
-      </div>
-
-      <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface/95 px-gutter-md py-gutter-md lg:px-page-margin">
+      <header className="sticky top-3 z-40 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1360px] rounded-full border border-outline-variant bg-surface/80 px-gutter-md py-gutter-sm shadow-lg backdrop-blur-md">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-gutter-md">
           <Link
             href="/"
             className="flex shrink-0 items-center gap-gutter-sm"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="grid size-10 place-items-center rounded-full border border-outline-variant bg-surface-mid font-display text-sm">
+            <span className="hidden size-10 place-items-center rounded-full sm:grid border border-outline-variant bg-surface-mid font-display text-sm">
               YS
             </span>
-            <span className="whitespace-nowrap font-display text-title-lg tracking-tight">
+            <span className="whitespace-nowrap font-display text-title-md tracking-tight sm:text-title-lg">
               YEEZYSHOP NG
             </span>
           </Link>
@@ -76,6 +65,7 @@ export default function Header() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-gutter-sm">
+            <div className="hidden sm:block"><ThemeToggle /></div>
             <Link
               href="/shop"
               aria-label="Search products"
@@ -97,7 +87,7 @@ export default function Header() {
             >
               <ShoppingBag size={18} aria-hidden="true" />
               <span>
-                Bag (<span className="tabular-nums">{count}</span>)
+                <span className="hidden sm:inline">Bag </span><span className="tabular-nums">{count}</span>
               </span>
             </button>
             <button

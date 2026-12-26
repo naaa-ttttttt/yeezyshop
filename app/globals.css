@@ -299,3 +299,23 @@ main section:not(.bg-black) { background-color: transparent; }
 
 /* brighter dots on the dark theme */
 .dot { opacity: 0.85; box-shadow: 0 0 6px 1px color-mix(in srgb, var(--on-surface) 45%, transparent); }
+
+/* frosted nav */
+header { background-color: color-mix(in srgb, var(--surface) 40%, transparent); backdrop-filter: blur(18px) saturate(1.6); }
+
+/* glass rim around cards and panels, on every page */
+main article, main aside, #collections a { outline: 6px solid color-mix(in srgb, var(--on-surface) 12%, transparent); }
+.float-card { outline-color: color-mix(in srgb, var(--surface-low) 22%, transparent); }
+#collections .snap-x { padding: 6px; }
+#collections a:focus-visible { outline-color: var(--on-surface); }
+
+/* some dots shine like stars */
+.dot:nth-child(6n) { scale: 1.6; opacity: 1; }
+.dot:nth-child(6n)::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 12px 4px var(--on-surface); }
+@media (prefers-reduced-motion: no-preference) {
+  .dot:nth-child(6n)::after { animation: twinkle 2.5s ease-in-out infinite alternate; }
+}
+@keyframes twinkle { from { opacity: 0.15; } }
+
+/* room for the phone tab bar under the footer */
+@media (max-width: 767px) { footer { padding-bottom: 7rem; } }
