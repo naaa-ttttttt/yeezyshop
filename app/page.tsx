@@ -1,10 +1,9 @@
 import Hero from "@/features/home/Hero";
-import SideStory from "@/features/home/SideStory";
 import Shoe3D from "@/features/home/Shoe3D";
+import ExplorePages from "@/features/home/ExplorePages";
 import CollectionGrid from "@/features/home/CollectionGrid";
-import ProductGrid from "@/features/home/ProductGrid";
+import FeaturedProducts from "@/features/home/FeaturedProducts";
 import Brand from "@/features/home/Brand";
-import Promo from "@/features/home/Promo";
 import Newsletter from "@/features/home/Newsletter";
 
 export default function Home() {
@@ -12,11 +11,10 @@ export default function Home() {
     <main>
       <Hero />
       <Shoe3D />
-      <SideStory />
-      <CollectionGrid />
-      <ProductGrid />
       <Brand />
-      <Promo />
+      <ExplorePages />
+      <CollectionGrid />
+      <FeaturedProducts />
       <Newsletter />
     </main>
   );
