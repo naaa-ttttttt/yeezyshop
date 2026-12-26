@@ -1,4 +1,5 @@
 import Hero from "@/features/home/Hero";
+import FadeScroll from "@/animation/FadeScroll";
 import Shoe3D from "@/features/home/Shoe3D";
 import ExplorePages from "@/features/home/ExplorePages";
 import CollectionGrid from "@/features/home/CollectionGrid";

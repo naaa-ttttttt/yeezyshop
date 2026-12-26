@@ -1,4 +1,4 @@
-import Reveal from "@/animation/Reveal";
+import FadeScroll from "@/animation/FadeScroll";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
@@ -27,8 +27,8 @@ export default function CollectionGrid() {
           </p>
         </div>
 
-        <div className="flex snap-x gap-gutter-md overflow-x-auto pb-gutter-sm">
-          {COLLECTIONS.map((collection, index) => (<Reveal key={collection.slug} delay={(index % 4) * 80} className="w-[240px] shrink-0 snap-start lg:w-[300px]">
+        <div className="flex snap-x gap-gutter-md overflow-x-auto overflow-y-hidden pb-gutter-sm">
+          {COLLECTIONS.map((collection, index) => (<FadeScroll key={collection.slug} delay={(index % 4) * 80} className="w-[240px] shrink-0 snap-start lg:w-[300px]">
             <Link
               key={collection.slug}
               href={`/collections/${collection.slug}`}
@@ -73,7 +73,7 @@ export default function CollectionGrid() {
                   className="shrink-0 transition-transform duration-state-change group-hover:translate-x-1"
                 />
               </div>
-            </Link></Reveal>
+            </Link></FadeScroll>
           ))}
         </div>
       </div>
