@@ -265,3 +265,34 @@ main h1::after { content: ""; display: block; width: 6rem; height: 3px; backgrou
     box-shadow: 0 30px 50px -20px rgb(0 0 0 / 0.6);
   }
 }
+
+/* curved corners on every photo */
+main img {
+  border-radius: 20px;
+}
+
+/* slow drifting dots behind the page */
+.dot { position: absolute; border-radius: 50%; background: var(--on-surface); opacity: 0.3; }
+@media (prefers-reduced-motion: no-preference) {
+  .dot { animation: drift ease-in-out infinite alternate; }
+}
+@keyframes drift { to { translate: var(--x) var(--y); } }
+
+/* let the dots show through page sections */
+main section:not(.bg-black) { background-color: transparent; }
+
+/* solid black dots on the white theme */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .dot { background: #000000; opacity: 0.85; }
+}
+[data-theme="light"] .dot { background: #000000; opacity: 0.85; }
+
+/* each dot wanders through three points and back */
+@media (prefers-reduced-motion: no-preference) {
+  .dot { animation-timing-function: linear; animation-direction: normal; }
+}
+@keyframes drift {
+  25% { translate: var(--x) var(--y); }
+  50% { translate: calc(var(--y) * -1) var(--x); }
+  75% { translate: calc(var(--x) * -0.6) calc(var(--y) * -1.2); }
+}

@@ -1,29 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { RefObject, Suspense, useEffect, useRef } from "react";
+import { RefObject, Suspense, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Center, Resize, useGLTF } from "@react-three/drei";
-import { Group, Mesh, MeshStandardMaterial } from "three";
+import { Group } from "three";
 
 import WaveLines from "./WaveLines";
 import Floaters from "./Floaters";
 
 
-const COLOR = "#d9d2c7";
 
-// colors the shoe and turns it as the visitor scrolls
+// turns the shoe as the visitor scrolls
 function Shoe({ section, cover }: { section: RefObject<HTMLElement | null>; cover: RefObject<HTMLDivElement | null> }) {
   const group = useRef<Group>(null);
   const { scene } = useGLTF("/models/shoe.glb");
   const width = useThree((state) => state.viewport.width);
 
-  useEffect(() => {
-    const material = new MeshStandardMaterial({ color: COLOR, roughness: 0.8 });
-    scene.traverse((part) => {
-      if (part instanceof Mesh) part.material = material;
-    });
-  }, [scene]);
 
   useFrame(() => {
     if (!section.current || !group.current) return;
@@ -60,7 +53,6 @@ export default function Shoe3D() {
     <section data-no-reveal ref={section} className="h-[150vh] border-b border-outline-variant bg-surface">
       <div className="sticky top-0 flex h-screen flex-col items-center justify-between overflow-hidden py-section">
         <WaveLines />
-        <div ref={cover} className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-b-[50%] border-b-2 border-[#b8944f] bg-black font-display text-display-lg-mobile text-white lg:text-display-xl">YEEZYSHOP NG</div>
         <h2 id="shoe-title" className="font-display text-display-lg-mobile lg:text-display-xl">Every angle.</h2>
         <div className="relative min-h-0 w-full flex-1">
           <Canvas camera={{ position: [0, 0, 6], fov: 40 }} dpr={[1, 1.5]}>
