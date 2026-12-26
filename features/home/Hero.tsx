@@ -1,3 +1,4 @@
+import Tilt from "./Tilt";
 import Button from "@/components/ui/Button";
 import Slideshow from "@/features/about/Slideshow";
 import { IMAGES } from "@/lib/images";
@@ -56,9 +57,9 @@ export default function Hero() {
         </div>
 
         <div className="hero-wipe relative min-h-[420px] overflow-hidden lg:col-span-7 lg:min-h-[600px]">
-          <div className="hero-zoom absolute inset-0">
+          <Tilt className="hero-zoom absolute inset-0">
             <Slideshow slides={HERO_SLIDES} interval={3000} className="h-full w-full" />
-          </div>
+          </Tilt>
         </div>
       </div>
     </section>

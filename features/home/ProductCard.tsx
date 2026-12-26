@@ -8,7 +8,7 @@ import { SIZES, type Product } from "@/lib/products";
 import { useCart } from "@/features/cart/CartContext";
 
 export default function ProductCard({ product }: { product: Product }) {
-  const [size, setSize] = useState<(typeof SIZES)[number]>("EU 42");
+  const [size, setSize] = useState<string>(product.sizes.includes("EU 42") ? "EU 42" : product.sizes[0] ?? "");
   const href = `/products/${product.id}`;
   const { add } = useCart();
 
@@ -46,8 +46,8 @@ export default function ProductCard({ product }: { product: Product }) {
           <span className="font-mono text-mono-sm text-on-surface-variant">
             EU
           </span>
-          <div className="flex items-center gap-1">
-            {SIZES.map((s) => (
+          <div className="flex flex-wrap items-center justify-end gap-1">
+            {product.sizes.map((s) => (
               <button
                 key={s}
                 type="button"

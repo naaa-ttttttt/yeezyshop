@@ -70,7 +70,7 @@ export default function ContactForm() {
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
           <div className="flex flex-col gap-gutter-sm lg:col-span-5">
             {CARDS.map(({ Icon, label, value, href }) => (
-              <div key={label} className="flex items-center gap-gutter-sm rounded border border-outline-variant bg-surface-low p-gutter-md">
+              <div key={label} className="flex items-center gap-gutter-sm float-card border border-outline-variant bg-surface-low p-gutter-md">
                 <Icon size={20} className="shrink-0 text-eyebrow" aria-hidden="true" />
                 <div className="min-w-0">
                   <span className="block font-mono text-mono-sm text-on-surface-variant">{label}</span>
@@ -87,7 +87,7 @@ export default function ContactForm() {
           <form
             onSubmit={submit}
             noValidate
-            className="flex flex-col gap-gutter-sm rounded border border-outline-variant bg-surface-low p-gutter-lg lg:col-span-7"
+            className="flex flex-col gap-gutter-sm float-card border border-outline-variant bg-surface-low p-gutter-lg lg:col-span-7"
           >
             <h2 className="font-display text-headline-md text-on-surface">Send a Message</h2>
             {input("name", "Name")}

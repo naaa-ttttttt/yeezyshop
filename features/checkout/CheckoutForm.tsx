@@ -9,7 +9,7 @@ import { useCart } from "@/features/cart/CartContext";
 
 const STATES = ["Lagos", "FCT Abuja", "Rivers", "Oyo", "Ogun", "Enugu", "Kano", "Other"];
 
-const CARD = "flex flex-col gap-gutter-md rounded border border-outline-variant bg-surface-low p-gutter-lg";
+const CARD = "flex flex-col gap-gutter-md float-card border border-outline-variant bg-surface-low p-gutter-lg";
 const CARD_HEAD = "flex items-center justify-between border-b border-outline-variant pb-gutter-sm";
 const H2 = "font-display text-headline-md text-on-surface";
 const TAG = "font-mono text-mono-sm text-on-surface-variant";
@@ -193,7 +193,7 @@ export default function CheckoutForm() {
               </div>
             </div>
 
-            <aside className="flex flex-col gap-gutter-lg rounded border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">
+            <aside className="flex flex-col gap-gutter-lg float-card border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">
               <div className={CARD_HEAD}>
                 <h2 className={H2}>Order Summary</h2>
                 <Link href="/cart" className="font-mono text-mono-sm text-eyebrow hover:underline">

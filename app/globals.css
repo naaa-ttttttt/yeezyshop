@@ -217,3 +217,51 @@ body {
   .scroll-bar { display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; background: #d4af37; transform-origin: left; animation: grow linear; animation-timeline: scroll(); }
 }
 @keyframes grow { from { scale: 0 1; } }
+
+.page-curtain { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: #000; color: #d4af37; border-bottom: 3px solid #d4af37; font: 700 2rem var(--font-playfair), serif; pointer-events: none; animation: lift 0.9s 0.25s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+@keyframes lift { to { translate: 0 -100%; visibility: hidden; } }
+main h1::after { content: ""; display: block; width: 6rem; height: 3px; background: #d4af37; transform-origin: left; animation: draw 1s 1s both; }
+@keyframes draw { from { scale: 0 1; } }
+@supports (animation-timeline: view()) {
+  main article { animation: card-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+}
+@keyframes card-in { from { opacity: 0; translate: 0 60px; } }
+
+
+/* inverted floating card: white on the dark theme, black on the light one */
+.float-card {
+  --primary: #111111; --on-primary: #ffffff;
+  --surface: #ffffff; --surface-low: #ffffff; --surface-mid: #f4f4f4; --surface-high: #eaeaea;
+  --on-surface: #111111; --on-surface-variant: #4a4a4a;
+  --outline: #767676; --outline-variant: #e5e5e5; --eyebrow: #111111;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .float-card {
+    --primary: #ffffff; --on-primary: #000000;
+    --surface: #000000; --surface-low: #0d0d0d; --surface-mid: #161616; --surface-high: #222222;
+    --on-surface: #f5f5f5; --on-surface-variant: #b5b5b5;
+    --outline: #8a8a8a; --outline-variant: #2a2a2a; --eyebrow: #ffffff;
+    color-scheme: dark;
+  }
+}
+[data-theme="light"] .float-card {
+  --primary: #ffffff; --on-primary: #000000;
+  --surface: #000000; --surface-low: #0d0d0d; --surface-mid: #161616; --surface-high: #222222;
+  --on-surface: #f5f5f5; --on-surface-variant: #b5b5b5;
+  --outline: #8a8a8a; --outline-variant: #2a2a2a; --eyebrow: #ffffff;
+  color-scheme: dark;
+}
+.float-card {
+  background: var(--surface-low);
+  color: var(--on-surface);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.5);
+  transition: transform 320ms, box-shadow 320ms;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .float-card:hover:not(:focus-within) {
+    transform: perspective(1000px) translateY(-8px) rotateX(2deg);
+    box-shadow: 0 30px 50px -20px rgb(0 0 0 / 0.6);
+  }
+}

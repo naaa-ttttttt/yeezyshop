@@ -42,7 +42,7 @@ const SECTION = "flex flex-col gap-gutter-md border-t border-outline-variant pt-
 
 export default function ProductDetail({ product }: { product: Product }) {
   const [frame, setFrame] = useState(0);
-  const [size, setSize] = useState("EU 42");
+  const [size, setSize] = useState(product.sizes.includes("EU 42") ? "EU 42" : product.sizes[0] ?? "");
   const [qty, setQty] = useState(1);
   const { add } = useCart();
   const photos = PRODUCT_PHOTOS[product.id] ?? [];
@@ -57,7 +57,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const short = product.name.replace("Yeezy Slides ", "").replace(/'/g, "");
   const total = product.priceNgn * qty;
   const related = products
-    .filter((p) => p.id !== product.id && p.inStock)
+    .filter((p) => p.id !== product.id && p.inStock && p.category === product.category)
     .slice(0, 4);
 
   const step = (n: number) =>
@@ -73,7 +73,7 @@ export default function ProductDetail({ product }: { product: Product }) {
         >
           <Link href="/" className="hover:text-on-surface">Home</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/#shop" className="hover:text-on-surface">Yeezy Slides</Link>
+          <Link href="/#shop" className="hover:text-on-surface">{product.category}</Link>
           <span aria-hidden="true">/</span>
           <span className="text-on-surface">{short}</span>
         </nav>
@@ -138,18 +138,11 @@ export default function ProductDetail({ product }: { product: Product }) {
             {/* Description */}
             <div className={SECTION}>
               <span className={EYEBROW}>Product Description</span>
-              <h2 className="font-display text-headline-md text-on-surface">
-                Minimalist EVA comfort in vibrant {short}.
-              </h2>
-              <p className="font-body text-body-lg text-on-surface-variant">
-                Crafted from a single piece of lightweight, durable injected EVA
-                foam, the {product.name} deliver plush underfoot cushioning with
-                a soft top-layer footbed and deep strategic grooves for traction
-                across wet and dry Lagos surfaces.
-              </p>
+              <p className="font-body text-body-lg text-on-surface-variant">{product.description}</p>
             </div>
 
             {/* Specs */}
+            {product.category === "YEEZY SLIDES" && (
             <div className={SECTION}>
               <span className={EYEBROW}>Technical Specifications</span>
               <div className="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
@@ -164,13 +157,14 @@ export default function ProductDetail({ product }: { product: Product }) {
                 ))}
               </div>
             </div>
+            )}
 
             </div>
 
           {/* RIGHT: purchase panel */}
           <aside className="flex flex-col gap-gutter-lg rounded border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">
             <div className="flex items-center justify-between gap-gutter-sm">
-              <span className={EYEBROW}>Yeezy Slides</span>
+              <span className={EYEBROW}>{product.category}</span>
               {product.inStock ? (
                 <span className="rounded-sm bg-success px-2 py-0.5 font-mono text-mono-sm text-on-success">
                   In Stock
@@ -201,7 +195,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 <span className="font-mono text-mono-sm text-eyebrow">Selected: {size}</span>
               </div>
               <div className="grid grid-cols-4 gap-gutter-xs">
-                {SIZES.map((s) => ({ ...s, out: !product.sizes.includes(s.label) })).map((s) => (
+                {product.sizes.map((label) => ({ label, out: false })).map((s) => (
                   <button
                     key={s.label}
                     type="button"
@@ -220,7 +214,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 ))}
               </div>
               <p className="font-body text-body-md text-on-surface-variant">
-                Runs snug. We recommend sizing up 1 EU size for relaxed fit.
+                {product.category === "YEEZY SLIDES" ? "Runs snug. We recommend sizing up 1 EU size for relaxed fit." : "Sizes shown are in stock."}
               </p>
             </div>
 
@@ -291,14 +285,14 @@ export default function ProductDetail({ product }: { product: Product }) {
         <div className="mx-auto flex max-w-[1360px] flex-col gap-gutter-xl">
           <div className="flex items-end justify-between gap-gutter-md">
             <div className="flex flex-col gap-gutter-xs">
-              <span className={EYEBROW}>More From Yeezy Slides</span>
+              <span className={EYEBROW}>More From {product.category}</span>
               <h2 className="font-display text-headline-lg text-on-surface">Related Colourways</h2>
             </div>
             <Link
               href="/#shop"
               className="whitespace-nowrap font-label text-label-lg text-on-surface hover:underline"
             >
-              View All Slides →
+              View All →
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-gutter-md sm:gap-gutter-lg lg:grid-cols-4">

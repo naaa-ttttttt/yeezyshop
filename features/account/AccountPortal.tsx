@@ -29,7 +29,7 @@ const ORDERS = [
   { id: "YZ-2031", status: "Dispatched", date: "28 Nov 2026", name: "Yeezy Slides 'Ochre'", size: "EU 43", price: 45000 },
 ];
 
-const CARD = "rounded border border-outline-variant bg-surface-low";
+const CARD = "float-card border border-outline-variant bg-surface-low";
 const H2 = "font-display text-headline-md text-on-surface";
 const MONO = "font-mono text-mono-sm text-on-surface-variant";
 const INPUT =

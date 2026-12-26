@@ -27,8 +27,8 @@ export default function CollectionGrid() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 items-stretch gap-gutter-md sm:gap-gutter-lg lg:grid-cols-4">
-          {COLLECTIONS.map((collection, index) => (<Reveal key={collection.slug} delay={(index % 4) * 80} className={`h-full ${collection.featured ? "lg:col-span-2" : ""}`}>
+        <div className="flex snap-x gap-gutter-md overflow-x-auto pb-gutter-sm">
+          {COLLECTIONS.map((collection, index) => (<Reveal key={collection.slug} delay={(index % 4) * 80} className="w-[240px] shrink-0 snap-start lg:w-[300px]">
             <Link
               key={collection.slug}
               href={`/collections/${collection.slug}`}

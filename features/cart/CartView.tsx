@@ -27,7 +27,7 @@ export default function CartView() {
               Clear Cart
             </button>
           </div>
-          <aside className="flex flex-col gap-gutter-md rounded border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-4">
+          <aside className="flex flex-col gap-gutter-md float-card border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-4">
             <h2 className="font-display text-headline-md">Order Summary</h2>
             <div className="flex justify-between">
               <span>Subtotal ({count} {count === 1 ? "item" : "items"})</span>

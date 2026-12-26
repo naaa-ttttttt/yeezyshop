@@ -12,7 +12,7 @@ export default function CartLine({ line }: { line: Line }) {
   const change = (qty: number) => setQty(line.id, line.size, qty);
 
   return (
-    <article className="flex gap-gutter-md rounded border border-outline-variant bg-surface-low p-gutter-md">
+    <article className="flex gap-gutter-md float-card border border-outline-variant bg-surface-low p-gutter-md">
       <ImagePlaceholder label="" src={PHOTOS[line.id]} className="h-24 w-20 shrink-0 rounded-sm" />
       <div className="flex min-w-0 flex-1 flex-col gap-gutter-xs">
         <p className="truncate font-title text-title-md text-on-surface">{line.name}</p>
