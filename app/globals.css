@@ -296,3 +296,6 @@ main section:not(.bg-black) { background-color: transparent; }
   50% { translate: calc(var(--y) * -1) var(--x); }
   75% { translate: calc(var(--x) * -0.6) calc(var(--y) * -1.2); }
 }
+
+/* brighter dots on the dark theme */
+.dot { opacity: 0.85; box-shadow: 0 0 6px 1px color-mix(in srgb, var(--on-surface) 45%, transparent); }
