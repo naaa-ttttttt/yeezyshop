@@ -21,16 +21,16 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --primary: #111111;
+    --primary: #3b2a20;
     --on-primary: #ffffff;
     --secondary: #f4f4f4;
-    --on-secondary: #111111;
+    --on-secondary: #3b2a20;
     --surface: #ffffff;
     --surface-low: #ffffff;
     --surface-mid: #f4f4f4;
     --surface-high: #eaeaea;
-    --on-surface: #111111;
-    --on-surface-variant: #4a4a4a;
+    --on-surface: #3b2a20;
+    --on-surface-variant: #6b5446;
     --outline: #767676;
     --outline-variant: #e5e5e5;
     color-scheme: light;
@@ -38,16 +38,16 @@
 }
 
 [data-theme="light"] {
-  --primary: #111111;
+  --primary: #3b2a20;
   --on-primary: #ffffff;
   --secondary: #f4f4f4;
-  --on-secondary: #111111;
+  --on-secondary: #3b2a20;
   --surface: #ffffff;
   --surface-low: #ffffff;
   --surface-mid: #f4f4f4;
   --surface-high: #eaeaea;
-  --on-surface: #111111;
-  --on-surface-variant: #4a4a4a;
+  --on-surface: #3b2a20;
+  --on-surface-variant: #6b5446;
   --outline: #767676;
   --outline-variant: #e5e5e5;
   color-scheme: light;
@@ -187,11 +187,11 @@ body {
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --eyebrow: #111111;
+    --eyebrow: #3b2a20;
   }
 }
 [data-theme="light"] {
-  --eyebrow: #111111;
+  --eyebrow: #3b2a20;
 }
 @theme inline {
   --color-eyebrow: var(--eyebrow);
@@ -230,10 +230,10 @@ main h1::after { content: ""; display: block; width: 6rem; height: 3px; backgrou
 
 /* inverted floating card: white on the dark theme, black on the light one */
 .float-card {
-  --primary: #111111; --on-primary: #ffffff;
+  --primary: #3b2a20; --on-primary: #ffffff;
   --surface: #ffffff; --surface-low: #ffffff; --surface-mid: #f4f4f4; --surface-high: #eaeaea;
-  --on-surface: #111111; --on-surface-variant: #4a4a4a;
-  --outline: #767676; --outline-variant: #e5e5e5; --eyebrow: #111111;
+  --on-surface: #3b2a20; --on-surface-variant: #6b5446;
+  --outline: #767676; --outline-variant: #e5e5e5; --eyebrow: #3b2a20;
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
@@ -319,3 +319,52 @@ main article, main aside, #collections a { outline: 6px solid color-mix(in srgb,
 
 /* room for the phone tab bar under the footer */
 @media (max-width: 767px) { footer { padding-bottom: 7rem; } }
+
+/* home only: see-through sections over the 3D room */
+.on-room section {
+  background: color-mix(in srgb, var(--color-surface) 75%, transparent);
+  border-color: transparent;
+}
+
+/* hide About's breadcrumb on home */
+.on-room nav[aria-label="Breadcrumb"] {
+  display: none;
+}
+
+/* Konrad style: thin rules and numbers instead of boxes */
+.kr { counter-reset: card; }
+.kr article, .kr aside, .kr .kr-card {
+  background: transparent; border: 0; border-top: 1px solid var(--on-surface);
+  border-radius: 0; outline: 0; box-shadow: none;
+}
+.kr article { counter-increment: card; }
+.kr article::before {
+  content: counter(card, decimal-leading-zero);
+  padding: 8px 0; font: 12px var(--font-source-code), monospace;
+}
+.kr-word {
+  position: absolute; left: 0; bottom: 0; white-space: nowrap; pointer-events: none;
+  font-size: 18vw; font-weight: 700; text-transform: uppercase; opacity: 0.07;
+}
+main.kr section:not(.kr-head):nth-of-type(even), .kr main section:nth-of-type(even) {
+  background: var(--surface-mid);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kr-rise { animation: kr-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  h1.kr-rise { animation-delay: 0.1s; }
+  p.kr-rise { animation-delay: 0.2s; }
+  @supports (animation-timeline: view()) {
+    .kr-word { animation: kr-slide linear both; animation-timeline: view(); }
+    .kr section:not(.kr-head) {
+      animation: kr-wipe linear both; animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+  }
+}
+@keyframes kr-rise { from { opacity: 0; translate: 0 50px; } }
+@keyframes kr-slide { from { translate: 25% 0; } to { translate: -45% 0; } }
+@keyframes kr-wipe {
+  from { clip-path: polygon(0 120px, 100% 0, 100% 100%, 0 100%); translate: 0 40px; }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); translate: 0 0; }
+}
