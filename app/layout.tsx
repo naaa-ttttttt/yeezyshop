@@ -1,3 +1,4 @@
+import HomeRoom from "@/features/gallery/HomeRoom";
 import type { Metadata, Viewport } from "next";
 import { Playfair, Alata, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
@@ -67,7 +68,7 @@ export default function RootLayout({
         <ChromeGate>
           <Header />
         </ChromeGate>
-        {children}
+        <HomeRoom />{children}
         <ChromeGate>
           <Footer />
           <WhatsAppButton />
