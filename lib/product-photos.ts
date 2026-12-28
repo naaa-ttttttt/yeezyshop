@@ -1,3 +1,4 @@
+import { importedPhotos } from "./imported-products";
 // generated from public/images/products, main photo first
 export const PRODUCT_PHOTOS: Record<string, string[]> = {
   "glow-green": [
@@ -82,3 +83,5 @@ export const PRODUCT_PHOTOS: Record<string, string[]> = {
     "/images/products/azure-4.jpeg"
   ]
 };
+
+Object.assign(PRODUCT_PHOTOS, importedPhotos);

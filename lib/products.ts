@@ -5,7 +5,9 @@ export type Category =
   | "YEEZY 500"
   | "YEEZY 700"
   | "YEEZY 750"
-  | "NIKE x YEEZY";
+  | "NIKE x YEEZY"
+  | "YEEZY 450"
+  | "YEEZY KNIT RNNR";
 
 export type Product = {
   id: string;
@@ -16,7 +18,10 @@ export type Product = {
   category: Category;
   sizes: string[];
   releaseOrder: number;
+  description?: string;
 };
+
+import { imported } from "./imported-products";
 
 export const SIZES = ["EU 40", "EU 42", "EU 43", "EU 44"] as const;
 
@@ -38,6 +43,7 @@ const slide = (
 });
 
 export const products: Product[] = [
+  ...imported,
   slide("glow-green", "Glow Green", true, [40, 42, 43, 44, 45], 12),
   slide("ochre", "Ochre", true, [40, 42, 43, 44], 11),
   slide("slate-grey", "Slate Grey", false, [42, 43], 10),

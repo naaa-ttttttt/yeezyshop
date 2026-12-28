@@ -1,4 +1,4 @@
-import { products } from "@/lib/products";
+import { products, type Category } from "@/lib/products";
 
 export type CollectionSlug =
   | "slides" | "350" | "500" | "700" | "foam" | "750" | "nike";
@@ -50,7 +50,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     intro:
       "Primeknit uppers paired with full-length Boost cushioning. The silhouette that defined modern Yeezy street rotation in Nigeria.",
     specs: ["Primeknit Upper", "Full-Length Boost", "Lagos Concierge Sourcing"],
-    items: [archive("yeezy-350-v2", "Yeezy Boost 350 V2 (Archive Pair)", true, ["EU 40", "EU 42", "EU 43", "EU 44", "EU 45"])],
+    items: listPairs("YEEZY 350"),
   },
   {
     slug: "500",
@@ -59,7 +59,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     intro:
       "Suede, mesh, and adiPRENE+ cushioning in an organic, non-Boost runner built for structure and all-day comfort.",
     specs: ["Cow Suede & Mesh", "adiPRENE+ Midsole", "Lagos Concierge Sourcing"],
-    items: [archive("yeezy-500-core", "Yeezy 500 (Archive Pair)", true, ["EU 40", "EU 42", "EU 43", "EU 44"])],
+    items: listPairs("YEEZY 500"),
   },
   {
     slug: "700",
@@ -68,7 +68,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     intro:
       "Sculpted runner proportions with layered leather overlays and enclosed Boost tooling.",
     specs: ["Layered Leather & Mesh", "Boost Midsole", "Lagos Concierge Sourcing"],
-    items: [archive("yeezy-700-core", "Yeezy Boost 700 (Archive Pair)", true, ["EU 42", "EU 43", "EU 44", "EU 45"])],
+    items: listPairs("YEEZY 700"),
   },
   {
     slug: "foam",
@@ -77,7 +77,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     intro:
       "Algae-blended EVA foam sculpted into a breathable, futuristic slip-on built for warm-weather rotation.",
     specs: ["Algae-Blended EVA", "Ventilated Shell", "Lagos Concierge Sourcing"],
-    items: [archive("yeezy-foam-rnnr", "Yeezy Foam RNNR (Archive Pair)", true, ["EU 40", "EU 42", "EU 43", "EU 44"])],
+    items: listPairs("YEEZY FOAM RNNR"),
   },
   {
     slug: "750",
@@ -86,7 +86,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     intro:
       "The inaugural adidas Yeezy high-top silhouette in brushed suede with signature midfoot strap and ribbed sole.",
     specs: ["Brushed Suede High-Top", "Midfoot Strap", "Archive Sourcing"],
-    items: [archive("yeezy-750-archive", "Yeezy Boost 750 (Archive Pair)", false, ["EU 42", "EU 43"])],
+    items: listPairs("YEEZY 750"),
   },
   {
     slug: "nike",
@@ -98,3 +98,13 @@ export const COLLECTIONS: CollectionInfo[] = [
     items: [archive("nike-air-yeezy", "Nike Air Yeezy (Collector Archive)", false, ["EU 42", "EU 43", "EU 44"])],
   },
 ];
+
+// every shoe in one model, shaped for the collection grid
+function listPairs(category: Category): CollectionItem[] {
+  return products
+    .filter((p) => p.category === category)
+    .map((p) => ({
+      id: p.id, name: p.name, priceNgn: p.priceNgn, inStock: p.inStock,
+      sizes: p.sizes, releaseOrder: p.releaseOrder, href: `/products/${p.id}`,
+    }));
+}
