@@ -13,6 +13,7 @@ const DOOR = -Math.PI * 0.6; // direction of the archway from the first room
 const BACK = DOOR + Math.PI; // the same archway, seen from the second room
 const GAP = 0.3; // half the archway width, in radians
 
+const IDLE_SECONDS = 60; // wait before the tour starts
 const g = (name: string) => `/images/gallery/${name}`;
 const l = (name: string) => `/images/lookbook/${name}.jpg`;
 const FIRST = [g("shipment-warehouse.jpg"), g("worn-salt.jpg"), g("pure-in-hand.jpg"), g("all-colours.jpg"), g("desert-and-glow.jpg"), g("slides-glow.png"), g("slides-marble.png"), g("slides-orange.png")];
@@ -44,7 +45,7 @@ const lengthOf = (points: Spot[]) =>
 
 function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>; onMode: (mode: Mode) => void }) {
   const state = useRef({
-    mode: "start" as Mode, angle: 0, two: BACK, todo: 0, facing: 1, lead: 0, pause: 0, steps: 0,
+    mode: "start" as Mode, idle: 0, tour: false, wait: 0, visited: 0, angle: 0, two: BACK, todo: 0, facing: 1, lead: 0, pause: 0, steps: 0,
     path: [] as Spot[], walked: 0, position: [4.5, 2.1, -7] as Spot, look: new Vector3(0, 2.1, R),
   });
 
@@ -88,6 +89,19 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
     };
   }, []);
 
+  useEffect(() => {
+    const stopTour = () => {
+      const s = state.current;
+      s.idle = 0;
+      if (!s.tour) return;
+      s.tour = false;
+      s.todo = 0;
+    };
+    const events = ["pointerdown", "wheel", "touchstart", "touchmove", "keydown"];
+    events.forEach((name) => window.addEventListener(name, stopTour, { passive: true }));
+    return () => events.forEach((name) => window.removeEventListener(name, stopTour));
+  }, []);
+
   useFrame(({ camera, size }, delta) => {
     const s = state.current;
     const dt = MathUtils.clamp(delta, 0.001, 0.05);
@@ -108,7 +122,7 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
     };
     // walk part of what is left, and return the new place on the wall
     const stroll = (angle: number) => {
-      const limit = (SPEED * dt) / wallRadius;
+      const limit = ((s.tour ? 1.4 : SPEED) * dt) / wallRadius;
       const step = MathUtils.clamp(s.todo * 5 * dt, -limit, limit);
       s.todo -= step;
       if (Math.abs(s.todo) < 0.002) s.todo = 0;
@@ -117,6 +131,33 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
       s.lead = MathUtils.damp(s.lead, -s.facing * 0.4 * walking, 3, dt);
       return angle - step;
     };
+
+    const inRoom = s.mode === "two" || (s.mode === "one" && window.scrollY < window.innerHeight * 3);
+    if (inRoom) s.idle += dt;
+    if (!calm && !s.tour && inRoom && s.idle >= IDLE_SECONDS) {
+      s.tour = true;
+      s.visited = 0;
+      s.wait = 0;
+      s.todo = 0;
+    }
+    const reading = s.mode === "two" && s.pause > 0; // still looking at the sign
+    if (s.tour && inRoom && !reading && Math.abs(s.todo) < 0.01) {
+      const pictures = s.mode === "two" ? STORY_AT : FIRST_AT;
+      s.wait -= dt;
+      if (s.wait <= 0) {
+        s.wait = 2;
+        if (s.visited < pictures.length) {
+          const here = s.mode === "two" ? s.two : s.angle;
+          const full = Math.PI * 2;
+          const ahead = pictures.map((a) => (((here - a) % full) + full) % full);
+          s.todo = Math.min(...ahead.filter((d) => d > 0.1));
+          s.visited += 1;
+        } else {
+          request.current = s.mode === "two" ? "back" : "next";
+          s.visited = 0;
+        }
+      }
+    }
 
     if (s.mode === "start" && !s.path.length) s.path = [s.position, around(0, close)];
     if (request.current === "next" && s.mode === "one") {
