@@ -42,6 +42,7 @@ export default function Footer() {
 
         <div className="mt-gutter-lg flex flex-wrap justify-between gap-gutter-sm border-t border-[#7a5d4b] pt-gutter-sm text-[#d4b9a5]">
           <span>© 2026 YEEZYSHOP NG</span>
+          <span>3D “Yeezy Slides” by <a className="underline" href="https://sketchfab.com/3d-models/yeezy-slides-5c259843438840b89c2b9a9d10311bec">Patrick Matthew</a> (black) and <a className="underline" href="https://sketchfab.com/3d-models/yeezy-slides-ee7d27a860744b51a4b87c55d2225546">Coop2wavvy</a> (green), <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
           <div className="flex gap-gutter-md">
             {SOCIALS.map(([label, href]) => (
               <a key={label} href={href} className="hover:underline">{label}</a>

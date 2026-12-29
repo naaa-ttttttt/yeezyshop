@@ -498,7 +498,7 @@ export default function BuildingTour() {
             <Link href="/shop" className="rounded-full bg-neutral-900 px-5 py-2 text-sm font-semibold text-white">Shop Now</Link>
             {viewing && <button type="button" onClick={() => (wanted.current = false)} className="rounded-full border border-neutral-900 px-5 py-2 text-sm">Look around</button>}
           </div>
-          <p className="mt-2 text-[10px]">3D “Yeezy Slides” by Patrick Matthew (black) and Coop2wavvy (green), CC BY 4.0</p>
+          
         </div>
       )}
       {!viewing && near && mode === "one" && (
