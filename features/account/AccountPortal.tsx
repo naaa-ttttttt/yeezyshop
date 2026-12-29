@@ -3,16 +3,13 @@ import PageHeading from "@/features/page/PageHeading";
 
 import { useState } from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowRight, Info, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowRight, ShieldCheck } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
 type View = "login" | "loading" | "otp" | "rate-limit" | "account";
 
 const STATES: [View, string][] = [
   ["login", "Sign In"],
-  ["loading", "Loading"],
-  ["otp", "OTP Verify"],
-  ["rate-limit", "Too Many Attempts"],
   ["account", "Account Portal"],
 ];
 
@@ -80,12 +77,6 @@ export default function AccountPortal() {
           {view !== "account" ? (
             <div className="mx-auto max-w-lg">
               <div className={`${CARD} flex flex-col gap-gutter-lg p-gutter-xl`}>
-                <div className="flex items-start gap-gutter-sm rounded-sm border border-outline-variant bg-surface-mid p-gutter-sm">
-                  <Info size={18} className="mt-0.5 shrink-0 text-eyebrow" aria-hidden="true" />
-                  <p className={MONO}>
-                    Authentication UI preview. Live OTP delivery is paused while rate-limit (&quot;Too many attempts&quot;) handling is resolved.
-                  </p>
-                </div>
 
                 {view === "login" && (
                   <form onSubmit={submitLogin} noValidate className="flex flex-col gap-gutter-md">
