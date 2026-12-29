@@ -17,6 +17,19 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const now = window.scrollY;
+      if (Math.abs(now - last) < 8) return;
+      setHidden(now > last && now > 80);
+      last = now;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const pathname = usePathname();
   const { count, openBag } = useCart();
 
@@ -35,7 +48,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-3 z-40 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1360px] rounded-full border border-outline-variant bg-surface/80 px-gutter-md py-gutter-sm shadow-lg backdrop-blur-md">
+      <header style={{ translate: hidden && !menuOpen ? "0 -130%" : "0 0", transition: "translate 300ms" }} className="sticky top-3 z-40 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1360px] rounded-full border border-outline-variant bg-surface/80 px-gutter-md py-gutter-sm shadow-lg backdrop-blur-md">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-gutter-md">
           <Link
             href="/"
