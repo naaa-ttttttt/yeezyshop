@@ -1,4 +1,5 @@
 import HeroTitle from "@/features/home/HeroTitle";
+import LookStrip from "@/features/home/LookStrip";
 import Promo from "@/features/home/Promo";
 import ScrollGallery from "@/features/home/ScrollGallery";
 import Shipments from "@/features/home/Shipments";
@@ -30,6 +31,7 @@ export default function Home() {
         <ContactForm />
       </div>
 
+      <LookStrip />
       <Brand />
       <Newsletter />
     </div>
