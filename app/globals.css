@@ -418,3 +418,8 @@ body:has(.kr) .dot { display: none; }
   .gallery-down:hover { animation-play-state: paused; }
 }
 @keyframes gallery-down { from { translate: 0 -50%; } to { translate: 0 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .look-row { animation: look-slide 50s linear infinite; }
+}
+@keyframes look-slide { to { translate: -50% 0; } }
