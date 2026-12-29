@@ -1,5 +1,4 @@
 "use client";
-import PageHeading from "@/features/page/PageHeading";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -85,10 +84,10 @@ export default function CheckoutForm() {
         </div>
       </header>
 
-      <main className="kr flex-1">
-        <PageHeading number="06" word="Checkout" title="Checkout." line="Your contact and delivery details." />
+      <main className="flex-1">
+        <h1 className="px-gutter-md pt-gutter-lg font-display text-4xl font-bold lg:px-page-margin">Checkout.</h1>
 
-      <section className="px-gutter-md py-section lg:px-page-margin">
+      <section className="px-gutter-md py-gutter-lg lg:px-page-margin">
           <form
             onSubmit={submit}
             noValidate
