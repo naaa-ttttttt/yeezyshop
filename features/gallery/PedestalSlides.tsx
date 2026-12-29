@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
-import { ContactShadows, useGLTF } from "@react-three/drei";
+import { ContactShadows, Html, useGLTF } from "@react-three/drei";
 import { Box3, Group, Vector3 } from "three";
 
 const MODELS = ["/models/slide-black.glb", "/models/slide-green.glb"];
@@ -92,7 +92,7 @@ export default function PedestalSlides({ active, phone }: { active: boolean; pho
         <Spinner active={active}>
           {MODELS.map((url, i) => (
             <group key={url} ref={(group) => { colours.current[i] = group; }}>
-              <Suspense fallback={null}>
+              <Suspense fallback={i === 0 ? <Html center><img src="/images/gallery/slides-glow.png" alt="Yeezy Slide" className="w-56 max-w-none rounded-xl" /></Html> : null}>
                 <SlideModel url={url} size={phone ? 1.8 : 2.2} />
               </Suspense>
             </group>
