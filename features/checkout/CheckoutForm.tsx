@@ -1,4 +1,5 @@
 "use client";
+import PageHeading from "@/features/page/PageHeading";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import { useCart } from "@/features/cart/CartContext";
 
 const STATES = ["Lagos", "FCT Abuja", "Rivers", "Oyo", "Ogun", "Enugu", "Kano", "Other"];
 
-const CARD = "flex flex-col gap-gutter-md float-card border border-outline-variant bg-surface-low p-gutter-lg";
+const CARD = "flex flex-col gap-gutter-md kr-card border border-outline-variant bg-surface-low p-gutter-lg";
 const CARD_HEAD = "flex items-center justify-between border-b border-outline-variant pb-gutter-sm";
 const H2 = "font-display text-headline-md text-on-surface";
 const TAG = "font-mono text-mono-sm text-on-surface-variant";
@@ -84,22 +85,10 @@ export default function CheckoutForm() {
         </div>
       </header>
 
-      <main className="flex-1">
-        <section className="border-b border-outline-variant bg-surface-low px-gutter-md py-gutter-xl lg:px-page-margin">
-          <div className="mx-auto flex max-w-[1360px] flex-col gap-gutter-xs">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant">
-              <Link href="/shop" className="hover:text-on-surface">Shop</Link>
-              <span aria-hidden="true">/</span>
-              <span className="text-on-surface">Checkout</span>
-            </nav>
-            <h1 className="font-display text-display-xl-mobile lg:text-display-xl text-on-surface">CHECKOUT</h1>
-            <p className="font-body text-body-lg text-on-surface-variant">
-              Enter your contact and delivery details to prepare your order for Bumpa Checkout.
-            </p>
-          </div>
-        </section>
+      <main className="kr flex-1">
+        <PageHeading number="06" word="Checkout" title="Checkout." line="Your contact and delivery details." />
 
-        <section className="px-gutter-md py-section lg:px-page-margin">
+      <section className="px-gutter-md py-section lg:px-page-margin">
           <form
             onSubmit={submit}
             noValidate
@@ -193,7 +182,7 @@ export default function CheckoutForm() {
               </div>
             </div>
 
-            <aside className="flex flex-col gap-gutter-lg float-card border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">
+            <aside className="flex flex-col gap-gutter-lg kr-card border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">
               <div className={CARD_HEAD}>
                 <h2 className={H2}>Order Summary</h2>
                 <Link href="/cart" className="font-mono text-mono-sm text-eyebrow hover:underline">
