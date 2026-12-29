@@ -34,16 +34,13 @@ export default function HomeStop({ stop, index }: { stop: Stop; index: number })
     return () => media.revert();
   }, []);
 
-  // soft fade behind the text side, instead of a box
-  const fade = `linear-gradient(to ${flip ? "left" : "right"}, color-mix(in srgb, var(--color-surface) 92%, transparent), transparent 75%)`;
 
   return (
     <section
       ref={root}
-      style={{ background: fade }}
       className="grid min-h-screen items-center gap-10 px-6 py-24 md:grid-cols-2 lg:px-20"
     >
-      <div className={flip ? "text-on-surface md:order-2" : "text-on-surface"}>
+      <div className={flip ? "text-[#6f4227] [text-shadow:0_0_18px_white] md:order-2" : "text-[#6f4227] [text-shadow:0_0_18px_white]"}>
         <span className="font-mono text-mono-sm">0{index + 1}</span>
         <h2 className="mt-4 font-display text-display-lg-mobile lg:text-display-lg">{stop.line}</h2>
         <Link href={stop.href} className="mt-8 inline-block underline">
