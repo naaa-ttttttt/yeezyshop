@@ -1,4 +1,7 @@
 import HeroTitle from "@/features/home/HeroTitle";
+import Promo from "@/features/home/Promo";
+import ScrollGallery from "@/features/home/ScrollGallery";
+import Shipments from "@/features/home/Shipments";
 import FlyingPhotos from "@/features/home/FlyingPhotos";
 import ShopCatalog from "@/features/shop/ShopCatalog";
 import CollectionView from "@/features/collection/CollectionView";
@@ -14,12 +17,15 @@ export default function Home() {
   return (
     <div>
       <HeroTitle />
+      <Promo />
 
       {/* the real pages, over a mostly solid background */}
       <div className="home-pages">
         <ShopCatalog />
         <CollectionView collection={slides} />
         <FlyingPhotos />
+        <ScrollGallery />
+        <Shipments />
         <AboutPage />
         <ContactForm />
       </div>
