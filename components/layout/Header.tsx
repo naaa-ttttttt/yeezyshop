@@ -65,7 +65,7 @@ export default function Header() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-gutter-sm">
-            <div className="hidden sm:block"><ThemeToggle /></div>
+            <ThemeToggle />
             <Link
               href="/shop"
               aria-label="Search products"
