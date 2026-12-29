@@ -10,7 +10,7 @@ import { useCart } from "@/features/cart/CartContext";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
-  { href: "/collections/slides", label: "Collections" },
+  { href: "/collections", label: "Collections" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

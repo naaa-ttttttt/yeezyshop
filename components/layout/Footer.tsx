@@ -2,7 +2,7 @@ import Link from "next/link";
 
 type Links = [string, string][];
 
-const NAV: Links = [["Home", "/"], ["Shop All", "/shop"], ["Collections", "/collections/slides"], ["About", "/about"], ["Contact", "/contact"]];
+const NAV: Links = [["Home", "/"], ["Shop All", "/shop"], ["Collections", "/collections"], ["About", "/about"], ["Contact", "/contact"]];
 const CATEGORIES: Links = [["Yeezy Slides", "/collections/slides"], ["Yeezy 350", "/collections/350"], ["Yeezy 500", "/collections/500"], ["Yeezy 700", "/collections/700"], ["Yeezy Foam RNNR", "/collections/foam"]];
 const SUPPORT: Links = [["Lagos Same-Day Dispatch", "/checkout"], ["EU Sizing Guide", "/contact"], ["Returns & Exchanges", "/contact"], ["Privacy & Terms", "/contact"]];
 const SOCIALS: Links = [["Instagram", "https://instagram.com"], ["X / Twitter", "https://x.com"], ["TikTok", "https://tiktok.com"]];

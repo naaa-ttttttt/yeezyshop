@@ -148,7 +148,7 @@ export default function AboutContent() {
             <Link href="/shop" className={BTN_P}>
               Shop Now <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <Link href="/collections/slides" className={BTN_S}>View Collections</Link>
+            <Link href="/collections" className={BTN_S}>View Collections</Link>
           </div>
         </div>
       </section>
