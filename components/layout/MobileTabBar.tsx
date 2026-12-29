@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, LayoutGrid, ShoppingBag, Store, User } from "lucide-react";
+import { House, Info, LayoutGrid, ShoppingBag, Store, User } from "lucide-react";
 import { useCart } from "@/features/cart/CartContext";
 
 const TABS = [
   { href: "/", label: "Home", Icon: House },
   { href: "/shop", label: "Shop", Icon: Store },
   { href: "/collections", label: "Collections", Icon: LayoutGrid },
+  { href: "/about", label: "About", Icon: Info },
   { href: "/account", label: "Account", Icon: User },
 ];
 
