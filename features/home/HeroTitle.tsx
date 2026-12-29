@@ -1,17 +1,13 @@
 import Link from "next/link";
 
-// brown headline that sits directly on the room
+// sits at the bottom so the logo wall stays clear
 export default function HeroTitle() {
-  const glow = { textShadow: "0 0 18px rgba(255,255,255,0.95)" };
-
   return (
-    <section className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <div style={{ color: "#6f4227", ...glow }}>
-        <p className="text-sm uppercase tracking-widest">Curated in Lagos · Authentic Yeezy archive</p>
-        <h1 className="mt-4 font-serif text-5xl font-bold uppercase md:text-7xl">
-          Ye&apos;s signature style,<br />delivered.
-        </h1>
-        <Link href="/shop" className="mt-8 inline-block underline">
+    <section className="flex min-h-screen touch-pan-y select-none flex-col items-center justify-end px-6 pb-24 text-center">
+      <div style={{ color: "#3b2a20", textShadow: "0 0 18px white" }}>
+        <h1 className="font-serif text-2xl font-bold uppercase md:text-4xl">Ye&apos;s signature style, delivered.</h1>
+        <p className="mt-2 text-sm">Swipe or drag sideways to look around · scroll down to explore</p>
+        <Link href="/shop" className="mt-3 inline-block underline">
           Shop now
         </Link>
       </div>
