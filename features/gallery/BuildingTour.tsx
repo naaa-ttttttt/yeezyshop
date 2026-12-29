@@ -112,7 +112,7 @@ function Walk({ request, onMode, wanted, onViewing }: {
     const dt = MathUtils.clamp(delta, 0.001, 0.05);
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const phone = size.width < size.height;
-    const close = phone ? 2 : 6;
+    const close = phone ? 6.5 : 6;
     const wallRadius = phone ? 6.5 : 8.4;
 
     const setMode = (mode: Mode) => {
@@ -259,7 +259,7 @@ function Words({ title, lines, y, width }: { title: string; lines: string[]; y: 
   const phone = size.width < size.height;
   // on a phone: shorter lines, and never wider than the screen can see
   const rows = phone ? lines.flatMap((line) => line.split(/(?<=,) | · /)) : lines;
-  const fitted = phone ? Math.min(width, (7 * size.width) / size.height) : width;
+  const fitted = phone ? Math.min(width, (4.3 * size.width) / size.height) : width;
   const tall = 220 + rows.length * 100;
 
   const map = useMemo(() => {
