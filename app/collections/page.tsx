@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import CollectionStacks from "@/features/collection/CollectionStacks";
 
-export default function CollectionsIndex() {
-  redirect("/collections/slides");
+export default function CollectionsPage() {
+  return <CollectionStacks />;
 }
