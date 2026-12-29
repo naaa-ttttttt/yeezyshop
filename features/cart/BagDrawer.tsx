@@ -30,7 +30,7 @@ export default function BagDrawer() {
         aria-modal="true"
         aria-label="Your bag"
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-full max-w-md flex-col gap-gutter-md border-l border-outline-variant bg-surface p-gutter-lg"
+        className="flex h-full w-full max-w-md flex-col gap-gutter-md border-l border-[#b48a4a]/40 bg-[#f4ede1] p-gutter-lg text-[#3b2a20]"
       >
         <div className="flex items-center justify-between">
           <h2 className="font-display text-headline-md">Your Bag</h2>
@@ -42,7 +42,7 @@ export default function BagDrawer() {
           {lines.length ? (
             lines.map((l) => <CartLine key={l.id + l.size} line={l} />)
           ) : (
-            <p className="text-on-surface-variant">Your bag is empty.</p>
+            <p className="text-[#6f4227]">Your bag is empty.</p>
           )}
         </div>
         <div className="flex justify-between font-mono text-title-lg">
@@ -52,7 +52,7 @@ export default function BagDrawer() {
         <Link
           href="/cart"
           onClick={closeBag}
-          className="rounded-full bg-primary py-3.5 text-center font-label text-label-lg text-on-primary"
+          className="rounded-full bg-[#3b2a20] py-3.5 text-center font-label text-label-lg text-[#f4ede1]"
         >
           View Cart
         </Link>
