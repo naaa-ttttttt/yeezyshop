@@ -1,6 +1,6 @@
 import PageHeading from "@/features/page/PageHeading";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Headset, NotebookPen, Truck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Headset, Truck } from "lucide-react";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { COLLECTIONS } from "@/lib/collection-pages";
 import { IMAGES, PHOTOS } from "@/lib/images";
@@ -46,12 +46,6 @@ export default function AboutContent() {
             <p className="text-balance font-body text-body-lg text-on-surface-variant">
               Instead of burying shoppers under thousands of unrelated sneakers, YEEZYSHOP NG is structured around the silhouettes that defined a decade of footwear design—presented with clear Naira pricing, accurate EU sizing guidance, and real studio photography.
             </p>
-            <div className="flex items-start gap-gutter-sm rounded-sm border border-outline-variant bg-surface p-gutter-md">
-              <NotebookPen size={18} className="mt-0.5 shrink-0 text-eyebrow" aria-hidden="true" />
-              <p className="font-mono text-mono-sm text-on-surface-variant">
-                [Placeholder for client-approved brand narrative: add specific founding story or studio background once approved by YEEZYSHOP NG.]
-              </p>
-            </div>
             <div className="grid grid-cols-1 gap-gutter-md pt-gutter-sm sm:grid-cols-3">
               {[
                 ["Base", "Lagos, Nigeria"],
