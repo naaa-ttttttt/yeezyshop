@@ -6,7 +6,7 @@ import { ContactShadows, useGLTF } from "@react-three/drei";
 import { Box3, Group, Vector3 } from "three";
 
 const MODELS = ["/models/slide-black.glb", "/models/slide-green.glb"];
-const SECONDS_EACH = 6;
+const SECONDS_EACH = 4;
 
 // loads one colour, resizes it and centres it
 function SlideModel({ url, size }: { url: string; size: number }) {

@@ -50,7 +50,7 @@ function Walk({ request, onMode, wanted, onViewing }: {
   wanted: RefObject<boolean>; onViewing: (viewing: boolean) => void;
 }) {
   const state = useRef({
-    mode: "start" as Mode, slideWait: 0, blend: 0, viewing: false, idle: 0, tour: false, wait: 0, visited: 0, angle: 0, two: BACK, todo: 0, facing: 1, lead: 0, pause: 0, steps: 0,
+    mode: "start" as Mode, slideWait: 0, blend: 1, viewing: false, idle: 0, tour: false, wait: 0, visited: 0, angle: 0, two: BACK, todo: 0, facing: 1, lead: 0, pause: 0, steps: 0,
     path: [] as Spot[], walked: 0, position: [4.5, 2.1, -7] as Spot, look: new Vector3(0, 2.1, R),
   });
 
@@ -164,7 +164,10 @@ function Walk({ request, onMode, wanted, onViewing }: {
       }
     }
 
-    if (s.mode === "start" && !s.path.length) s.path = [s.position, around(0, close)];
+    if (s.mode === "start" && !s.path.length) {
+      s.position = [0, 2.1, phone ? 4.2 : 3.2];
+      s.path = [s.position, around(0, close)];
+    }
     if (request.current === "next" && s.mode === "one") {
       document.documentElement.dataset.story = "on";
       window.scrollTo(0, 0);
@@ -182,7 +185,7 @@ function Walk({ request, onMode, wanted, onViewing }: {
       const total = lengthOf(s.path);
       // ease into the first steps and out of the last ones
       const ease = MathUtils.clamp(Math.min(s.walked, total - s.walked) / 1.5, 0.25, 1);
-      s.walked = calm ? total : Math.min(total, s.walked + SPEED * ease * dt);
+      if (!(s.mode === "start" && wanted.current)) s.walked = calm ? total : Math.min(total, s.walked + SPEED * ease * dt);
       position = along(s.path, s.walked);
       if (s.mode === "going") look = around(DOOR, R, 2.1, SECOND);
       if (s.mode === "back") look = around(DOOR, R + 3);
@@ -227,9 +230,10 @@ function Walk({ request, onMode, wanted, onViewing }: {
     camera.lookAt(s.look);
     camera.translateX(Math.sin(phase) * 0.02 * pace);
 
-    // after 4 seconds on the logo, turn to the slides
-    s.slideWait = s.mode === "one" ? s.slideWait + dt : 0;
-    const viewing = wanted.current === true && s.slideWait >= 4;
+    // shoe first, then the logo
+    if (s.mode === "start") s.slideWait += dt;
+    if (s.mode === "start" && s.slideWait >= 8) wanted.current = false;
+    const viewing = wanted.current === true && (s.mode === "start" || s.mode === "one");
     if (viewing !== s.viewing) {
       s.viewing = viewing;
       s.todo = 0;
