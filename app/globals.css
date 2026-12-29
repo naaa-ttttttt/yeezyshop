@@ -423,3 +423,19 @@ body:has(.kr) .dot { display: none; }
   .look-row { animation: look-slide 50s linear infinite; }
 }
 @keyframes look-slide { to { translate: -50% 0; } }
+
+/* no sideways scrollbar */
+html,
+body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+/* second room: pictures only */
+html[data-story] {
+  overflow: hidden;
+}
+html[data-story] .home-page,
+html[data-story] footer {
+  visibility: hidden;
+}
