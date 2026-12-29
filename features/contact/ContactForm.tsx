@@ -1,4 +1,5 @@
 "use client";
+import PageHeading from "@/features/page/PageHeading";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -51,26 +52,14 @@ export default function ContactForm() {
   );
 
   return (
-    <main>
-      <section className="border-b border-outline-variant bg-surface-low px-gutter-md py-gutter-xl lg:px-page-margin">
-        <div className="mx-auto flex max-w-[1360px] flex-col gap-gutter-xs">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant">
-            <Link href="/" className="hover:text-on-surface">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-on-surface">Contact</span>
-          </nav>
-          <h1 className="font-display text-display-xl-mobile lg:text-display-xl text-on-surface">CONTACT US</h1>
-          <p className="text-balance font-body text-body-lg text-on-surface-variant">
-            Reach YEEZYSHOP NG for order enquiries, sizing questions, or Lagos delivery coordination.
-          </p>
-        </div>
-      </section>
+    <main className="kr">
+      <PageHeading number="04" word="Contact" title="Talk to us." line="Orders, sizing and Lagos delivery." />
 
       <section className="px-gutter-md py-section lg:px-page-margin">
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
           <div className="flex flex-col gap-gutter-sm lg:col-span-5">
             {CARDS.map(({ Icon, label, value, href }) => (
-              <div key={label} className="flex items-center gap-gutter-sm float-card border border-outline-variant bg-surface-low p-gutter-md">
+              <div key={label} className="flex items-center gap-gutter-sm kr-card border border-outline-variant bg-surface-low p-gutter-md">
                 <Icon size={20} className="shrink-0 text-eyebrow" aria-hidden="true" />
                 <div className="min-w-0">
                   <span className="block font-mono text-mono-sm text-on-surface-variant">{label}</span>
@@ -87,7 +76,7 @@ export default function ContactForm() {
           <form
             onSubmit={submit}
             noValidate
-            className="flex flex-col gap-gutter-sm float-card border border-outline-variant bg-surface-low p-gutter-lg lg:col-span-7"
+            className="flex flex-col gap-gutter-sm kr-card border border-outline-variant bg-surface-low p-gutter-lg lg:col-span-7"
           >
             <h2 className="font-display text-headline-md text-on-surface">Send a Message</h2>
             {input("name", "Name")}

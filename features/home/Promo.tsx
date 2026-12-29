@@ -1,27 +1,22 @@
-import Button from "@/components/ui/Button";
+import Image from "next/image";
+import Link from "next/link";
+
+const POSTERS = [
+  { file: "promo-slides.jpg", alt: "Yeezy Slides now ₦39,900", href: "/collections/slides" },
+  { file: "shipment-warehouse.jpg", alt: "Will you be my customer?", href: "/shop" },
+  { file: "coming-soon.jpg", alt: "Our space is coming soon", href: "/contact" },
+];
 
 export default function Promo() {
   return (
-    <section className="border-t border-outline-variant bg-surface-mid px-gutter-md py-section lg:px-page-margin">
-      <div className="mx-auto flex max-w-[1360px] flex-col justify-between gap-gutter-xl lg:flex-row lg:items-center">
-        <div className="flex max-w-2xl flex-col gap-gutter-sm">
-          <span className="font-mono text-mono-sm uppercase tracking-widest text-eyebrow">
-            Lagos same-day dispatch • before 2:00 PM WAT
-          </span>
-          <h2 className="text-balance font-display text-display-lg-mobile lg:text-display-lg text-on-surface">
-            Lock In Your Pair Today
-          </h2>
-          <p className="text-pretty font-body text-body-lg text-on-surface-variant">
-            Pay in NGN via instant transfer or card. Same-day courier across
-            Lekki, VI, Ikoyi, and Mainland—24 to 48 hours nationwide.
-          </p>
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-gutter-md">
-          <Button href="#shop">Shop Available Pairs</Button>
-          <Button href="/checkout" variant="secondary">
-            Express Checkout
-          </Button>
-        </div>
+    <section className="px-gutter-md py-section lg:px-page-margin">
+      <h2 className="mb-gutter-xl font-display text-5xl font-bold md:text-7xl">Promo.</h2>
+      <div className="grid items-start gap-gutter-md md:grid-cols-3">
+        {POSTERS.map((p) => (
+          <Link key={p.file} href={p.href} className="block transition-transform hover:-translate-y-2">
+            <Image src={`/images/gallery/${p.file}`} alt={p.alt} width={767} height={765} className="h-auto w-full" />
+          </Link>
+        ))}
       </div>
     </section>
   );

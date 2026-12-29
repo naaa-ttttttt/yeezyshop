@@ -1,4 +1,5 @@
 "use client";
+import PageHeading from "@/features/page/PageHeading";
 import Reveal from "@/animation/Reveal";
 
 import { useState } from "react";
@@ -36,7 +37,7 @@ export default function CollectionView({ collection }: { collection: CollectionI
     );
 
   return (
-    <main>
+    <main className="kr">
       {/* Collection switcher */}
       <section className="border-b border-outline-variant bg-surface px-gutter-md py-gutter-md lg:px-page-margin">
         <div className="mx-auto flex max-w-[1360px] items-center gap-gutter-xs overflow-x-auto">
@@ -60,37 +61,10 @@ export default function CollectionView({ collection }: { collection: CollectionI
         </div>
       </section>
 
-      {/* Heading + banner */}
-      <section className="border-b border-outline-variant bg-surface-low px-gutter-md py-gutter-xl lg:px-page-margin">
-        <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
-          <div className="flex flex-col gap-gutter-md lg:col-span-7">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant">
-              <Link href="/" className="hover:text-on-surface">Home</Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/collections/slides" className="hover:text-on-surface">Collections</Link>
-              <span aria-hidden="true">/</span>
-              <span className="text-on-surface">{collection.label}</span>
-            </nav>
-            <h1 className="font-display text-display-xl-mobile lg:text-display-xl text-on-surface">
-              {collection.heading}
-            </h1>
-            <p className="max-w-2xl font-body text-body-lg text-on-surface-variant">{collection.intro}</p>
-            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs font-mono text-mono-sm text-on-surface-variant">
-              {collection.specs.map((s) => (
-                <span key={s} className="rounded-sm border border-outline-variant bg-surface-mid px-gutter-sm py-1">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="lg:col-span-5">
-            <ImagePlaceholder
-              label={`${collection.label} banner`} src={PHOTOS[collection.slug]}
-              className="h-[260px] w-full overflow-hidden rounded border border-outline-variant"
-            />
-          </div>
-        </div>
-      </section>
+      <PageHeading number="02" word={collection.label} title={collection.heading} line={collection.intro}>
+        <p className="font-mono text-mono-sm">{collection.specs.join(" · ")}</p>
+        <ImagePlaceholder label={collection.label} src={PHOTOS[collection.slug]} className="h-[260px] w-full max-w-md overflow-hidden rounded" />
+      </PageHeading>
 
       {/* Filters */}
       <section className="border-b border-outline-variant bg-surface px-gutter-md py-gutter-md lg:px-page-margin">

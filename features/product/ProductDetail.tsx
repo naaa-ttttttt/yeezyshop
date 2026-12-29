@@ -64,7 +64,7 @@ export default function ProductDetail({ product }: { product: Product }) {
     setFrame((f) => (f + n + photos.length) % photos.length);
 
   return (
-    <main>
+    <main className="kr">
       {/* Breadcrumb */}
       <div className="border-b border-outline-variant bg-surface-low px-gutter-md py-gutter-sm lg:px-page-margin">
         <nav
@@ -162,7 +162,7 @@ export default function ProductDetail({ product }: { product: Product }) {
             </div>
 
           {/* RIGHT: purchase panel */}
-          <aside className="flex flex-col gap-gutter-lg float-card border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">
+          <aside className="flex flex-col gap-gutter-lg kr-card border border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">
             <div className="flex items-center justify-between gap-gutter-sm">
               <span className={EYEBROW}>{product.category}</span>
               {product.inStock ? (
