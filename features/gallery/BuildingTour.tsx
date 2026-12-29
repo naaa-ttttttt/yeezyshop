@@ -493,7 +493,7 @@ export default function BuildingTour() {
       )}
       {viewing && near && (
         <div className="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-sm rounded-2xl bg-white/90 p-4 text-center text-neutral-900 shadow-lg">
-          <p className="font-semibold">Yeezy Slides · ₦45,000</p>
+          <p className="font-semibold">Yeezy Slides · ₦39,900</p>
           <div className="mt-2 flex justify-center gap-2">
             <Link href="/shop" className="rounded-full bg-neutral-900 px-5 py-2 text-sm font-semibold text-white">Shop Now</Link>
             {viewing && <button type="button" onClick={() => (wanted.current = false)} className="rounded-full border border-neutral-900 px-5 py-2 text-sm">Look around</button>}

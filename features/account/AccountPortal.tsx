@@ -26,8 +26,8 @@ const HEADINGS: Record<View, [string, string]> = {
 
 // Sample data from the Stitch design until real accounts exist.
 const ORDERS = [
-  { id: "YZ-2048", status: "Delivered", date: "12 Dec 2026", name: "Yeezy Slides 'Glow Green'", size: "EU 42", price: 45000 },
-  { id: "YZ-2031", status: "Dispatched", date: "28 Nov 2026", name: "Yeezy Slides 'Ochre'", size: "EU 43", price: 45000 },
+  { id: "YZ-2048", status: "Delivered", date: "12 Dec 2026", name: "Yeezy Slides 'Glow Green'", size: "EU 42", price: 39900 },
+  { id: "YZ-2031", status: "Dispatched", date: "28 Nov 2026", name: "Yeezy Slides 'Ochre'", size: "EU 43", price: 39900 },
 ];
 
 const CARD = "kr-card border border-outline-variant bg-surface-low";

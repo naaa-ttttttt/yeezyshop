@@ -10,7 +10,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "slides",
     name: "Yeezy Slides",
-    meta: "12 COLOURWAYS • FROM ₦45,000",
+    meta: "12 COLOURWAYS • FROM ₦39,900",
     featured: true,
   },
   { slug: "350", name: "Yeezy 350", meta: "PRIMEKNIT" },

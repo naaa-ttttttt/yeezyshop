@@ -34,7 +34,7 @@ const slide = (
 ): Product => ({
   id,
   name: `Yeezy Slides '${name}'`,
-  priceNgn: 45000,
+  priceNgn: 39900,
   priceUsd: 28.5,
   inStock,
   category: "YEEZY SLIDES",
