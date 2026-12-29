@@ -1,4 +1,5 @@
 "use client";
+import PageHeading from "@/features/page/PageHeading";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -29,7 +30,7 @@ const ORDERS = [
   { id: "YZ-2031", status: "Dispatched", date: "28 Nov 2026", name: "Yeezy Slides 'Ochre'", size: "EU 43", price: 45000 },
 ];
 
-const CARD = "float-card border border-outline-variant bg-surface-low";
+const CARD = "kr-card border border-outline-variant bg-surface-low";
 const H2 = "font-display text-headline-md text-on-surface";
 const MONO = "font-mono text-mono-sm text-on-surface-variant";
 const INPUT =
@@ -65,42 +66,14 @@ export default function AccountPortal() {
   };
 
   return (
-    <main>
-      <section className="border-b border-outline-variant bg-surface-low px-gutter-md py-gutter-xl lg:px-page-margin">
-        <div className="mx-auto flex max-w-[1360px] flex-col gap-gutter-md">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant">
-            <Link href="/" className="hover:text-on-surface">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-on-surface">Account</span>
-          </nav>
-          <div className="flex flex-col justify-between gap-gutter-lg lg:flex-row lg:items-end">
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-mono text-mono-sm uppercase text-eyebrow">Customer Portal</span>
-              <h1 className="font-display text-display-xl-mobile lg:text-display-xl text-on-surface">{title}</h1>
-              <p className="font-body text-body-lg text-on-surface-variant">{subtitle}</p>
-            </div>
-            <div className="flex flex-col gap-gutter-xs">
-              <span className={MONO}>UI STATE PREVIEW (OFFLINE)</span>
-              <div className="flex flex-wrap items-center gap-gutter-xs">
-                {STATES.map(([s, label]) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setView(s)}
-                    className={`rounded-full px-gutter-md py-1.5 font-label text-label-sm ${
-                      view === s
-                        ? "bg-primary text-on-primary"
-                        : "border border-outline-variant bg-surface text-on-surface-variant"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
+    <main className="kr">
+      <PageHeading number="07" word="Account" title={title} line={subtitle}>
+        <div className="flex flex-wrap gap-gutter-xs">
+          {STATES.map(([v, label]) => (
+            <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className="border-b border-current px-2 py-1 text-label-sm aria-pressed:font-bold">{label}</button>
+          ))}
         </div>
-      </section>
+      </PageHeading>
 
       <section className="px-gutter-md py-section lg:px-page-margin">
         <div className="mx-auto max-w-[1360px]">
