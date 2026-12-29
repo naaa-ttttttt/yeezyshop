@@ -33,9 +33,12 @@ function CollectionStack({ collection }: { collection: CollectionInfo }) {
           className="absolute inset-x-0 bottom-0 top-12 origin-top overflow-hidden rounded-3xl border border-outline-variant bg-surface-low shadow-lg transition-transform duration-700 ease-out motion-reduce:transition-none"
           style={{
             zIndex: 3 - i,
+            backgroundColor: i === 1 ? "#b48a4a" : i === 2 ? "#8a5a3c" : undefined,
             transform: `translateY(${open ? i * -22 : 0}px) scale(${1 - i * 0.07})`,
           }}>
-          <Image src={src} alt="" fill sizes="(max-width: 768px) 90vw, 30vw" className="object-cover" />
+          <div className="absolute inset-x-0 bottom-0" style={{ top: i ? 28 : 0 }}>
+            <Image src={src} alt="" fill sizes="(max-width: 768px) 90vw, 30vw" className="object-cover" />
+          </div>
         </div>
       ))}
       <div className="absolute inset-x-0 bottom-0 z-10 rounded-3xl border border-outline-variant bg-surface p-5 shadow-xl">

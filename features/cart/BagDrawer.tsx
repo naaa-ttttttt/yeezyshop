@@ -38,7 +38,7 @@ export default function BagDrawer() {
             <X size={20} />
           </button>
         </div>
-        <div className="flex flex-1 flex-col gap-gutter-md overflow-y-auto">
+        <div className="flex flex-1 flex-col gap-gutter-md overflow-y-auto overflow-x-hidden">
           {lines.length ? (
             lines.map((l) => <CartLine key={l.id + l.size} line={l} />)
           ) : (
