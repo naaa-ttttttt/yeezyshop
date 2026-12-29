@@ -34,9 +34,9 @@ export default function LookStrip() {
           scrollTrigger: { trigger: photo.parentElement, start: "top bottom", end: "bottom top", scrub: 1 },
         });
         timeline
-          .fromTo(photo, { x: side * 350, y: 180, rotation: side * 8, autoAlpha: 0 }, { x: 0, y: 0, rotation: 0, autoAlpha: 1, duration: 0.35 })
-          .to(photo, { x: -side * 40, duration: 0.3 })
-          .to(photo, { x: -side * 250, y: -120, autoAlpha: 0, duration: 0.35 });
+          .fromTo(photo, { x: side * 350, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.35 })
+          .to(photo, { x: 0, duration: 0.3 })
+          .to(photo, { x: side * 250, autoAlpha: 0, duration: 0.35 });
       });
 
       // giant names: across the screen
