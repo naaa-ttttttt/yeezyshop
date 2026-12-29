@@ -1,27 +1,29 @@
-import ScrollMotion from "@/animation/ScrollMotion";
 import HeroTitle from "@/features/home/HeroTitle";
-import HomeStop from "@/features/home/HomeStop";
-import { STOPS } from "@/features/home/stops";
+import ShopCatalog from "@/features/shop/ShopCatalog";
+import CollectionView from "@/features/collection/CollectionView";
+import AboutPage from "@/app/about/page";
+import ContactForm from "@/features/contact/ContactForm";
 import Brand from "@/features/home/Brand";
 import Newsletter from "@/features/home/Newsletter";
+import { COLLECTIONS } from "@/lib/collection-pages";
 
 export default function Home() {
+  const slides = COLLECTIONS.find((c) => c.slug === "slides")!;
+
   return (
-    <main>
+    <div>
       <HeroTitle />
 
-      {STOPS.map((stop, index) => (
-        <ScrollMotion key={stop.word} word={stop.word}>
-          <HomeStop stop={stop} index={index} />
-        </ScrollMotion>
-      ))}
+      {/* the real pages, over a mostly solid background */}
+      <div className="home-pages">
+        <ShopCatalog />
+        <CollectionView collection={slides} />
+        <AboutPage />
+        <ContactForm />
+      </div>
 
-      <ScrollMotion from="left" word="YEEZY SLIDES">
-        <Brand />
-      </ScrollMotion>
-      <ScrollMotion leaves={false}>
-        <Newsletter />
-      </ScrollMotion>
-    </main>
+      <Brand />
+      <Newsletter />
+    </div>
   );
 }
