@@ -1,10 +1,10 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { MeshReflectorMaterial, useTexture } from "@react-three/drei";
-import { DoubleSide } from "three";
+import { CanvasTexture, DoubleSide, MathUtils, SRGBColorSpace } from "three";
 import { PHOTOS } from "./photos";
 
 const R = 11; // room radius
@@ -22,15 +22,107 @@ const around = (angle: number, radius: number, y: number): Spot => [
   Math.cos(angle) * radius,
 ];
 
-// walks the camera in a circle; scrolling moves it further
+// faces the walls: sideways input turns the view
 function Walk() {
-  useFrame(({ camera, clock }) => {
+  const target = useRef(0); // where you asked to look
+  const angle = useRef(0); // where the camera is now
+  const intro = useRef(0); // 0 = far, 1 = close
+
+  useEffect(() => {
+    const atRoom = () => window.scrollY < window.innerHeight / 2;
+    const turn = (amount: number, e: Event) => {
+      target.current -= amount;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+
+    const wheel = (e: WheelEvent) => {
+      const side = e.shiftKey ? e.deltaX || e.deltaY : e.deltaX;
+      if (atRoom() && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) turn(side * 0.0016, e);
+    };
+
+    let last: { x: number; y: number } | null = null;
+    const down = (e: PointerEvent) => {
+      if (atRoom()) last = { x: e.clientX, y: e.clientY };
+    };
+    const move = (e: PointerEvent) => {
+      if (!last) return;
+      const dx = e.clientX - last.x;
+      const dy = e.clientY - last.y;
+      last = { x: e.clientX, y: e.clientY };
+      if (Math.abs(dx) > Math.abs(dy)) target.current += dx * 0.004;
+    };
+    const up = () => (last = null);
+
+    const key = (e: KeyboardEvent) => {
+      if (!atRoom()) return;
+      if (e.key === "ArrowRight") turn(0.3, e);
+      if (e.key === "ArrowLeft") turn(-0.3, e);
+    };
+
+    window.addEventListener("wheel", wheel, { passive: false, capture: true });
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("wheel", wheel, { capture: true });
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      window.removeEventListener("keydown", key);
+    };
+  }, []);
+
+  useFrame(({ camera, size }, delta) => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const angle = (calm ? 0 : clock.elapsedTime * 0.07) + window.scrollY * 0.0008;
-    camera.position.set(...around(angle, 3.5, 2.1));
-    camera.lookAt(...around(angle + 0.9, R, 1.9));
+    intro.current = calm ? 1 : Math.min(1, intro.current + delta / 2.5);
+    angle.current = MathUtils.damp(angle.current, target.current, 5, delta);
+
+    const close = size.width < size.height ? 2 : 6; // stay further back on phones
+    const radius = close * (1 - Math.pow(1 - intro.current, 3));
+    camera.position.set(...around(angle.current, radius, 2.1));
+    camera.lookAt(...around(angle.current, R, 2.1));
   });
   return null;
+}
+
+// the first wall: logo and company details
+function LogoWall() {
+  const logo = useTexture("/images/logo.png");
+  const image = logo.image as { width: number; height: number };
+
+  const words = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 420;
+    const pen = canvas.getContext("2d")!;
+    pen.textAlign = "center";
+    pen.fillStyle = "#3b2a20";
+    pen.font = "bold 120px Georgia, serif";
+    pen.fillText("YEEZYSHOP NG", 600, 130);
+    pen.font = "46px Georgia, serif";
+    pen.fillText("Curated in Lagos · Authentic Yeezy archive", 600, 250);
+    pen.fillText("+234 905 685 5608 · yeezyshop7@gmail.com", 600, 340);
+    const texture = new CanvasTexture(canvas);
+    texture.colorSpace = SRGBColorSpace;
+    return texture;
+  }, []);
+
+  return (
+    <group position={around(0, R - 0.15, 2.1)} rotation={[0, Math.PI, 0]}>
+      <mesh position={[0, 0.95, 0]}>
+        <planeGeometry args={[1.5, (1.5 * image.height) / image.width]} />
+        <meshBasicMaterial map={logo} transparent />
+      </mesh>
+      <mesh position={[0, -0.55, 0]}>
+        <planeGeometry args={[4.6, 1.61]} />
+        <meshBasicMaterial map={words} transparent />
+      </mesh>
+    </group>
+  );
 }
 
 function Arc({ from, length, y, height }: { from: number; length: number; y: number; height: number }) {
@@ -105,7 +197,11 @@ function Room() {
       {DOORS.map((door, d) => (
         <group key={door}>
           <Arc from={door - GAP} length={GAP * 2} y={H / 2} height={H} />
-          <Frame angle={door} radius={R - 0.15} src={photo(d)} />
+          {d === 0 ? (
+            <Suspense fallback={null}><LogoWall /></Suspense>
+          ) : (
+            <Frame angle={door} radius={R - 0.15} src={photo(d)} />
+          )}
           <Arc from={door + GAP} length={segment - GAP * 2} y={H / 2} height={H} />
           {[1, 2, 3].map((n) => (
             <Frame key={n} angle={door + (n * segment) / 4} radius={R - 0.15} src={photo(d * 3 + n)} />
