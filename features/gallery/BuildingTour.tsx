@@ -2,9 +2,9 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { usePathname } from "next/navigation";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { MeshReflectorMaterial, useTexture } from "@react-three/drei";
-import { CanvasTexture, DoubleSide, MathUtils, SRGBColorSpace, Vector3 } from "three";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, Lightformer, MeshReflectorMaterial, useTexture } from "@react-three/drei";
+import { CanvasTexture, DoubleSide, MathUtils, MultiplyBlending, RepeatWrapping, SRGBColorSpace, Vector3 } from "three";
 
 const SPEED = 1.1; // walking pace, metres per second
 const R = 11; // room radius
@@ -43,29 +43,49 @@ const lengthOf = (points: Spot[]) =>
   points.slice(1).reduce((sum, b, i) => sum + Math.hypot(b[0] - points[i][0], b[2] - points[i][2]), 0);
 
 function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>; onMode: (mode: Mode) => void }) {
-  const drag = useRef(0);
   const state = useRef({
-    mode: "start" as Mode, angle: 0, two: BACK, seen: 0, pause: 0, steps: 0, lead: 0, side: -1,
+    mode: "start" as Mode, angle: 0, two: BACK, todo: 0, facing: 1, lead: 0, pause: 0, steps: 0,
     path: [] as Spot[], walked: 0, position: [4.5, 2.1, -7] as Spot, look: new Vector3(0, 2.1, R),
   });
 
-  // sideways input (and any scroll in the second room) only listens
+  // turn scrolling and swiping into distance still to walk (+ forward, - back)
   useEffect(() => {
-    let x: number | null = null;
+    const s = state.current;
+    let touch: Touch | null = null;
+    let lastScroll = window.scrollY;
+    const add = (amount: number) => {
+      if (s.mode !== "one" && s.mode !== "two") return;
+      s.todo = MathUtils.clamp(s.todo + amount, -0.15, 0.15);
+    };
     const wheel = (e: WheelEvent) => {
-      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      if (sideways || state.current.mode === "two") drag.current -= (sideways ? e.deltaX : e.deltaY) * 0.0016;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) add(e.deltaX * 0.0016);
+      else if (s.mode === "two") add(e.deltaY * 0.0016);
     };
-    const down = (e: PointerEvent) => (x = e.clientX);
-    const move = (e: PointerEvent) => {
-      if (x === null) return;
-      drag.current += (e.clientX - x) * 0.004;
-      x = e.clientX;
+    const scroll = () => {
+      const moved = window.scrollY - lastScroll;
+      lastScroll = window.scrollY;
+      if (s.mode === "one") add((moved / (window.innerHeight * 3)) * Math.PI);
     };
-    const up = () => (x = null);
-    const events = [["wheel", wheel], ["pointerdown", down], ["pointermove", move], ["pointerup", up], ["pointercancel", up]] as const;
-    events.forEach(([name, fn]) => window.addEventListener(name, fn as EventListener, { passive: true }));
-    return () => events.forEach(([name, fn]) => window.removeEventListener(name, fn as EventListener));
+    const begin = (e: TouchEvent) => (touch = e.touches[0]);
+    const move = (e: TouchEvent) => {
+      if (!touch) return;
+      const x = e.touches[0].clientX - touch.clientX;
+      const y = e.touches[0].clientY - touch.clientY;
+      if (Math.abs(x) > Math.abs(y)) add(-x * 0.004);
+      else if (s.mode === "two") add(-y * 0.004);
+      touch = e.touches[0];
+    };
+
+    window.addEventListener("wheel", wheel, { passive: true });
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("touchstart", begin, { passive: true });
+    window.addEventListener("touchmove", move, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", wheel);
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("touchstart", begin);
+      window.removeEventListener("touchmove", move);
+    };
   }, []);
 
   useFrame(({ camera, size }, delta) => {
@@ -78,12 +98,24 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
 
     const setMode = (mode: Mode) => {
       s.mode = mode;
+      s.todo = 0;
       onMode(mode);
     };
     const travel = (mode: Mode, points: Spot[]) => {
       s.path = points;
       s.walked = 0;
       setMode(mode);
+    };
+    // walk part of what is left, and return the new place on the wall
+    const stroll = (angle: number) => {
+      const limit = (SPEED * dt) / wallRadius;
+      const step = MathUtils.clamp(s.todo * 5 * dt, -limit, limit);
+      s.todo -= step;
+      if (Math.abs(s.todo) < 0.002) s.todo = 0;
+      if (Math.abs(step) > 0.0002) s.facing = Math.sign(step);
+      const walking = MathUtils.clamp((Math.abs(step) / limit) * 2, 0, 1);
+      s.lead = MathUtils.damp(s.lead, -s.facing * 0.4 * walking, 3, dt);
+      return angle - step;
     };
 
     if (s.mode === "start" && !s.path.length) s.path = [s.position, around(0, close)];
@@ -109,39 +141,27 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
       if (s.mode === "going") look = around(DOOR, R, 2.1, SECOND);
       if (s.mode === "back") look = around(DOOR, R + 3);
       if (s.walked >= total) {
+        s.lead = 0;
         if (s.mode === "going") {
           s.two = BACK;
           s.pause = 4; // time to read the sign
-          s.lead = 0;
-          s.seen = drag.current;
           setMode("two");
         } else {
           if (s.mode === "back") {
             s.angle = DOOR;
-            drag.current = DOOR;
             delete document.documentElement.dataset.story;
           }
           setMode("one");
         }
       }
     } else if (s.mode === "one") {
-      const goal = drag.current - (window.scrollY / (window.innerHeight * 3)) * Math.PI;
-      const step = MathUtils.damp(s.angle, goal, 1.6, dt) - s.angle;
-      const limit = (SPEED * dt) / wallRadius;
-      const turned = MathUtils.clamp(step, -limit, limit);
-      s.angle += turned;
-      const walking = MathUtils.clamp(Math.abs(s.angle) / 0.5, 0, 1);
-      if (Math.abs(turned) > 0.0004) s.side = Math.sign(turned);
-      s.lead = MathUtils.damp(s.lead, s.side * 0.42 * walking, 1.5, dt);
-      position = around(s.angle, MathUtils.lerp(close, wallRadius, walking));
+      s.angle = stroll(s.angle);
+      const away = MathUtils.clamp(Math.abs(s.angle) / 0.5, 0, 1);
+      position = around(s.angle, MathUtils.lerp(close, wallRadius, away));
       look = around(s.angle + s.lead, R);
     } else {
-      s.pause = Math.max(0, s.pause - dt);
-      const limit = (SPEED * dt) / wallRadius;
-      const pushed = MathUtils.clamp(drag.current - s.seen, -limit, limit);
-      s.seen = drag.current;
-      s.two += s.pause || calm ? pushed : pushed - limit;
-      if (!s.pause) s.lead = MathUtils.damp(s.lead, -0.42, 1.2, dt);
+      s.pause = s.todo ? 0 : Math.max(0, s.pause - dt);
+      s.two = stroll(s.two);
       position = around(s.two, wallRadius, 2.1, SECOND);
       look = s.pause ? around(DOOR, R, 2.1, SECOND) : around(s.two + s.lead, R, 2.1, SECOND);
     }
@@ -150,12 +170,13 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
     const moved = Math.hypot(position[0] - s.position[0], position[2] - s.position[2]);
     s.position = position;
     s.steps += moved;
-    const pace = calm ? 0 : Math.min(1, moved / dt / SPEED);
+    const pace = calm || phone ? 0 : Math.min(1, moved / dt / SPEED);
     const phase = (s.steps / 0.75) * Math.PI;
 
-    // turn the head gently
-    s.look.x = MathUtils.damp(s.look.x, look[0], 1.8, dt);
-    s.look.z = MathUtils.damp(s.look.z, look[2], 1.8, dt);
+    // quick when you are in control, gentle on the guided walks
+    const turn = s.mode === "one" || s.mode === "two" ? 5 : 1.8;
+    s.look.x = MathUtils.damp(s.look.x, look[0], turn, dt);
+    s.look.z = MathUtils.damp(s.look.z, look[2], turn, dt);
     camera.position.set(position[0], 2.1 + (Math.abs(Math.sin(phase)) - 0.5) * 0.045 * pace, position[2]);
     camera.lookAt(s.look);
     camera.translateX(Math.sin(phase) * 0.02 * pace);
@@ -164,27 +185,38 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
 }
 
 function Words({ title, lines, y, width }: { title: string; lines: string[]; y: number; width: number }) {
+  const size = useThree((state) => state.size);
+  const phone = size.width < size.height;
+  // on a phone: shorter lines, and never wider than the screen can see
+  const rows = phone ? lines.flatMap((line) => line.split(/(?<=,) | · /)) : lines;
+  const fitted = phone ? Math.min(width, (7 * size.width) / size.height) : width;
+  const tall = 220 + rows.length * 100;
+
   const map = useMemo(() => {
     const canvas = document.createElement("canvas");
     canvas.width = 1200;
-    canvas.height = 520;
+    canvas.height = tall;
     const pen = canvas.getContext("2d")!;
     pen.textAlign = "center";
     pen.fillStyle = "#3b2a20";
-    pen.font = "bold 120px Georgia, serif";
-    pen.fillText(title, 600, 140, 1160);
+    let titleSize = 120;
+    do {
+      pen.font = `bold ${titleSize}px Georgia, serif`;
+      titleSize -= 4;
+    } while (pen.measureText(title).width > 1040 && titleSize > 40);
+    pen.fillText(title, 600, 140);
     pen.fillStyle = "#6f4227";
-    pen.font = "bold 52px Georgia, serif";
-    lines.forEach((line, i) => pen.fillText(line, 600, 260 + i * 100, 1160));
+    pen.font = `bold ${phone ? 72 : 52}px Georgia, serif`;
+    rows.forEach((row, i) => pen.fillText(row, 600, 260 + i * 100, 1140));
     const texture = new CanvasTexture(canvas);
     texture.colorSpace = SRGBColorSpace;
     return texture;
-  }, [title, lines.join()]);
+  }, [title, rows.join(), phone, tall]);
 
   return (
     <mesh position={[0, y, 0]}>
-      <planeGeometry args={[width, (width * 520) / 1200]} />
-      <meshBasicMaterial map={map} transparent />
+      <planeGeometry key={`${fitted}-${tall}`} args={[fitted, (fitted * tall) / 1200]} />
+      <meshBasicMaterial key={map.uuid} map={map} transparent toneMapped={false} />
     </mesh>
   );
 }
@@ -195,7 +227,7 @@ function Logo() {
   return (
     <mesh position={[0, 3.3, 0]}>
       <planeGeometry args={[1.4, (1.4 * image.height) / image.width]} />
-      <meshBasicMaterial map={map} transparent />
+      <meshBasicMaterial map={map} transparent toneMapped={false} blending={MultiplyBlending} premultipliedAlpha />
     </mesh>
   );
 }
@@ -218,7 +250,7 @@ function Framed({ src }: { src: string }) {
       </mesh>
       <mesh position={[0, 0, 0.08]}>
         <planeGeometry args={[w, h]} />
-        <meshBasicMaterial map={map} />
+        <meshBasicMaterial map={map} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -245,14 +277,32 @@ function Chandelier({ position }: { position: Spot }) {
           ))}
         </group>
       ))}
-      <pointLight color="#ffe7bd" intensity={24} distance={16} />
+      <pointLight color="#ffe7bd" intensity={45} distance={16} />
     </group>
   );
 }
 
+function makePaintGrain() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 256;
+  const pen = canvas.getContext("2d")!;
+  pen.fillStyle = "rgb(128,128,128)";
+  pen.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2500; i++) {
+    const shade = 115 + Math.random() * 26;
+    pen.fillStyle = `rgb(${shade},${shade},${shade})`;
+    pen.fillRect(Math.random() * 256, Math.random() * 256, 2, 4 + Math.random() * 10);
+  }
+  const texture = new CanvasTexture(canvas);
+  texture.wrapS = texture.wrapT = RepeatWrapping;
+  texture.repeat.set(24, 3);
+  return texture;
+}
+
 // one round room with an open archway in its wall
 function Room({ centre, door, wall, photos, angles }: { centre: Spot; door: number; wall: string; photos: string[]; angles: number[] }) {
-  const paint = <meshStandardMaterial color={wall} side={DoubleSide} />;
+  const grain = useMemo(makePaintGrain, []);
+  const paint = <meshStandardMaterial color={wall} side={DoubleSide} roughness={0.38} bumpMap={grain} bumpScale={0.6} />;
   return (
     <group position={centre}>
       <mesh position={[0, H / 2, 0]}>
@@ -263,6 +313,14 @@ function Room({ centre, door, wall, photos, angles }: { centre: Spot; door: numb
         <cylinderGeometry args={[R, R, 1.5, 24, 1, true, door - GAP, GAP * 2]} />
         {paint}
       </mesh>
+      <mesh position={[0, 0.12, 0]}>
+        <cylinderGeometry args={[R - 0.04, R - 0.04, 0.24, 128, 1, true, door + GAP, Math.PI * 2 - GAP * 2]} />
+        <meshStandardMaterial color="#5a4030" roughness={0.45} side={DoubleSide} />
+      </mesh>
+      <mesh position={[0, H - 0.12, 0]}>
+        <cylinderGeometry args={[R - 0.06, R - 0.06, 0.24, 128, 1, true]} />
+        <meshStandardMaterial color="#f7f2e8" roughness={0.4} side={DoubleSide} />
+      </mesh>
       {angles.map((angle, i) => (
         <group key={angle} position={around(angle, R - 0.15, 2.3)} rotation={[0, angle + Math.PI, 0]}>
           <Suspense fallback={null}><Framed src={photos[i]} /></Suspense>
@@ -272,7 +330,7 @@ function Room({ centre, door, wall, photos, angles }: { centre: Spot; door: numb
       <Chandelier position={around(door - 2, 5.5, 4.1)} />
       <mesh position={[0, H, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <circleGeometry args={[R, 96]} />
-        <meshBasicMaterial color="#e4dfd6" />
+        <meshStandardMaterial color="#e4dfd6" emissive="#e4dfd6" emissiveIntensity={0.25} />
       </mesh>
       <mesh position={[0, H - 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <circleGeometry args={[3.5, 64]} />
@@ -307,6 +365,7 @@ function Archway() {
 
 export default function BuildingTour() {
   const home = usePathname() === "/";
+  const [phone] = useState(() => typeof window !== "undefined" && window.innerWidth < window.innerHeight);
   const [mode, setMode] = useState<Mode>("start");
   const [near, setNear] = useState(true);
   const request = useRef<"next" | "back" | null>(null);
@@ -327,21 +386,26 @@ export default function BuildingTour() {
   return (
     <>
       <div className="pointer-events-none fixed inset-0 -z-10">
-        <Canvas flat dpr={[1, 1.25]} camera={{ fov: 62 }}>
-          <ambientLight intensity={1.6} />
+        <Canvas dpr={[1, phone ? 1.75 : 1.25]} camera={{ fov: 62 }}>
+          <ambientLight intensity={0.35} />
+          <hemisphereLight args={["#fff6e8", "#7a6450", 1.3]} />
+          <Environment resolution={128} frames={1} environmentIntensity={0.5}>
+            <Lightformer intensity={2} position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[6, 6, 1]} />
+            <Lightformer intensity={1} position={[6, 3, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[2, 4, 1]} />
+          </Environment>
           <Room centre={[0, 0, 0]} door={DOOR} wall="#ece7de" photos={FIRST} angles={FIRST_AT} />
           <Room centre={SECOND} door={BACK} wall="#e3d3c1" photos={STORY} angles={STORY_AT} />
           <Archway />
-          <group position={around(0, R - 0.15, 0)} rotation={[0, Math.PI, 0]}>
+          <group position={around(0, R - 0.7, 0)} rotation={[0, Math.PI, 0]}>
             <Suspense fallback={null}><Logo /></Suspense>
             <Words title="YEEZYSHOP NG" lines={["YE'S SIGNATURE STYLE, DELIVERED.", "+234 905 685 5608 · yeezyshop7@gmail.com"]} y={1.6} width={4.6} />
           </group>
-          <group position={around(DOOR, R - 0.15, 0, SECOND)} rotation={[0, DOOR + Math.PI, 0]}>
+          <group position={around(DOOR, R - 0.7, 0, SECOND)} rotation={[0, DOOR + Math.PI, 0]}>
             <Words title="OUR STORY" lines={[]} y={2.4} width={5} />
           </group>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[SECOND[0] / 2, 0, SECOND[2] / 2]}>
             <planeGeometry args={[60, 60]} />
-            <MeshReflectorMaterial resolution={512} blur={[300, 100]} mixBlur={1} mixStrength={0.7} mirror={0.5} color="#cfc6ba" />
+            {phone ? <meshStandardMaterial color="#cfc6ba" roughness={0.25} /> : <MeshReflectorMaterial resolution={512} blur={[300, 100]} mixBlur={1} mixStrength={0.7} mirror={0.5} color="#cfc6ba" />}
           </mesh>
           <Walk request={request} onMode={setMode} />
         </Canvas>
