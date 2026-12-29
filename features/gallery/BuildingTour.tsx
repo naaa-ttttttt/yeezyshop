@@ -232,7 +232,7 @@ function Walk({ request, onMode, wanted, onViewing }: {
 
     // shoe first, then the logo
     if (s.mode === "start") s.slideWait += dt;
-    if (s.mode === "start" && s.slideWait >= 8) wanted.current = false;
+    if (s.mode === "start" && s.slideWait >= 4) wanted.current = false;
     const viewing = wanted.current === true && (s.mode === "start" || s.mode === "one");
     if (viewing !== s.viewing) {
       s.viewing = viewing;
