@@ -2,6 +2,8 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
+import PedestalSlides from "./PedestalSlides";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, MeshReflectorMaterial, useTexture } from "@react-three/drei";
 import { CanvasTexture, DoubleSide, MathUtils, MultiplyBlending, RepeatWrapping, SRGBColorSpace, Vector3 } from "three";
@@ -43,9 +45,12 @@ function along(points: Spot[], distance: number): Spot {
 const lengthOf = (points: Spot[]) =>
   points.slice(1).reduce((sum, b, i) => sum + Math.hypot(b[0] - points[i][0], b[2] - points[i][2]), 0);
 
-function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>; onMode: (mode: Mode) => void }) {
+function Walk({ request, onMode, wanted, onViewing }: {
+  request: RefObject<"next" | "back" | null>; onMode: (mode: Mode) => void;
+  wanted: RefObject<boolean>; onViewing: (viewing: boolean) => void;
+}) {
   const state = useRef({
-    mode: "start" as Mode, idle: 0, tour: false, wait: 0, visited: 0, angle: 0, two: BACK, todo: 0, facing: 1, lead: 0, pause: 0, steps: 0,
+    mode: "start" as Mode, slideWait: 0, blend: 0, viewing: false, idle: 0, tour: false, wait: 0, visited: 0, angle: 0, two: BACK, todo: 0, facing: 1, lead: 0, pause: 0, steps: 0,
     path: [] as Spot[], walked: 0, position: [4.5, 2.1, -7] as Spot, look: new Vector3(0, 2.1, R),
   });
 
@@ -55,7 +60,7 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
     let touch: Touch | null = null;
     let lastScroll = window.scrollY;
     const add = (amount: number) => {
-      if (s.mode !== "one" && s.mode !== "two") return;
+      if (s.viewing || (s.mode !== "one" && s.mode !== "two")) return;
       s.todo = MathUtils.clamp(s.todo + amount, -0.15, 0.15);
     };
     const wheel = (e: WheelEvent) => {
@@ -134,7 +139,7 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
 
     const inRoom = s.mode === "two" || (s.mode === "one" && window.scrollY < window.innerHeight * 3);
     if (inRoom) s.idle += dt;
-    if (!calm && !s.tour && inRoom && s.idle >= IDLE_SECONDS) {
+    if (!calm && !s.viewing && !s.tour && inRoom && s.idle >= IDLE_SECONDS) {
       s.tour = true;
       s.visited = 0;
       s.wait = 0;
@@ -221,6 +226,26 @@ function Walk({ request, onMode }: { request: RefObject<"next" | "back" | null>;
     camera.position.set(position[0], 2.1 + (Math.abs(Math.sin(phase)) - 0.5) * 0.045 * pace, position[2]);
     camera.lookAt(s.look);
     camera.translateX(Math.sin(phase) * 0.02 * pace);
+
+    // after 4 seconds on the logo, turn to the slides
+    s.slideWait = s.mode === "one" ? s.slideWait + dt : 0;
+    const viewing = wanted.current === true && s.slideWait >= 4;
+    if (viewing !== s.viewing) {
+      s.viewing = viewing;
+      s.todo = 0;
+      onViewing(viewing);
+    }
+    s.blend = calm ? Number(viewing) : MathUtils.damp(s.blend, Number(viewing), 1.8, dt);
+    if (s.blend > 0.001) {
+      const d = phone ? 4.2 : 3.2; // distance from the pedestal
+      const x = MathUtils.lerp(position[0], 0, s.blend);
+      const z = MathUtils.lerp(position[2], d, s.blend);
+      const from = Math.atan2(s.look.x - position[0], s.look.z - position[2]);
+      const turnBy = Math.atan2(Math.sin(Math.PI - from), Math.cos(Math.PI - from));
+      const yaw = from + turnBy * s.blend;
+      camera.position.set(x, 2.1, z);
+      camera.lookAt(x + Math.sin(yaw) * d, MathUtils.lerp(2.1, 1.1, s.blend), z + Math.cos(yaw) * d);
+    }
   });
   return null;
 }
@@ -410,6 +435,8 @@ export default function BuildingTour() {
   const [mode, setMode] = useState<Mode>("start");
   const [near, setNear] = useState(true);
   const request = useRef<"next" | "back" | null>(null);
+  const wanted = useRef(true);
+  const [viewing, setViewing] = useState(false);
 
   useEffect(() => {
     const check = () => setNear(window.scrollY < window.innerHeight * 3);
@@ -419,6 +446,8 @@ export default function BuildingTour() {
       window.removeEventListener("scroll", check);
       delete document.documentElement.dataset.story;
       setMode("start");
+      setViewing(false);
+      wanted.current = true;
     };
   }, [home]);
 
@@ -448,14 +477,28 @@ export default function BuildingTour() {
             <planeGeometry args={[60, 60]} />
             {phone ? <meshStandardMaterial color="#cfc6ba" roughness={0.25} /> : <MeshReflectorMaterial resolution={512} blur={[300, 100]} mixBlur={1} mixStrength={0.7} mirror={0.5} color="#cfc6ba" />}
           </mesh>
-          <Walk request={request} onMode={setMode} />
+          <PedestalSlides active={viewing} phone={phone} />
+          <Walk request={request} onMode={setMode} wanted={wanted} onViewing={setViewing} />
         </Canvas>
       </div>
-      {(mode === "two" || (mode === "one" && near)) && (
+      {!viewing && (mode === "two" || (mode === "one" && near)) && (
         <button type="button" onClick={() => (request.current = mode === "two" ? "back" : "next")}
           className="fixed bottom-24 left-4 z-50 rounded-full bg-white px-5 py-3 text-sm font-semibold text-neutral-900 shadow-lg">
           {mode === "two" ? "← Back" : "Next room →"}
         </button>
+      )}
+      {viewing && near && (
+        <div className="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-sm rounded-2xl bg-white/90 p-4 text-center text-neutral-900 shadow-lg">
+          <p className="font-semibold">Yeezy Slides · ₦45,000</p>
+          <div className="mt-2 flex justify-center gap-2">
+            <Link href="/shop" className="rounded-full bg-neutral-900 px-5 py-2 text-sm font-semibold text-white">Shop Now</Link>
+            <button type="button" onClick={() => (wanted.current = false)} className="rounded-full border border-neutral-900 px-5 py-2 text-sm">Look around</button>
+          </div>
+          <p className="mt-2 text-[10px]">3D “Yeezy Slides” by Patrick Matthew (black) and Coop2wavvy (green), CC BY 4.0</p>
+        </div>
+      )}
+      {!viewing && near && mode === "one" && (
+        <button type="button" onClick={() => (wanted.current = true)} className="fixed bottom-24 right-4 z-50 rounded-full bg-white px-5 py-3 text-sm font-semibold text-neutral-900 shadow-lg">View slides</button>
       )}
     </>
   );
