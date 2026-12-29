@@ -1,4 +1,5 @@
 "use client";
+import PageHeading from "@/features/page/PageHeading";
 import Reveal from "@/animation/Reveal";
 
 import { useState } from "react";
@@ -87,32 +88,10 @@ export default function ShopCatalog() {
   const shown = filtered.slice(0, limit);
 
   return (
-    <main>
-      {/* Page header */}
-      <section className="border-b border-outline-variant bg-surface-low px-gutter-md py-gutter-xl lg:px-page-margin">
-        <div className="mx-auto flex max-w-[1360px] flex-col gap-gutter-md">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant">
-            <Link href="/" className="hover:text-on-surface">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-on-surface">Shop All</span>
-          </nav>
-          <div className="flex flex-col justify-between gap-gutter-lg lg:flex-row lg:items-end">
-            <div className="flex max-w-2xl flex-col gap-gutter-sm">
-              <h1 className="font-display text-display-xl-mobile lg:text-display-xl text-on-surface">
-                SHOP ALL
-              </h1>
-              <p className="text-pretty font-body text-body-lg text-on-surface-variant">
-                Explore our complete, Lagos-inspected Yeezy catalogue. Filter by
-                silhouette, EU size, availability, or NGN price range for
-                immediate dispatch.
-              </p>
-            </div>
-            <span className="shrink-0 font-mono text-mono-md tabular-nums text-on-surface">
-              Showing {shown.length} of {filtered.length} products
-            </span>
-          </div>
-        </div>
-      </section>
+    <main className="kr">
+      <PageHeading number="01" word="Shop" title="Shop all." line="Every pair, inspected in Lagos.">
+        <span className="font-mono text-mono-md">Showing {shown.length} of {filtered.length} products</span>
+      </PageHeading>
 
       {/* Toolbar */}
       <section className="border-b border-outline-variant bg-surface px-gutter-md py-gutter-lg lg:px-page-margin">
