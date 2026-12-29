@@ -1,4 +1,5 @@
 import HeroTitle from "@/features/home/HeroTitle";
+import FlyingPhotos from "@/features/home/FlyingPhotos";
 import ShopCatalog from "@/features/shop/ShopCatalog";
 import CollectionView from "@/features/collection/CollectionView";
 import AboutPage from "@/app/about/page";
@@ -18,6 +19,7 @@ export default function Home() {
       <div className="home-pages">
         <ShopCatalog />
         <CollectionView collection={slides} />
+        <FlyingPhotos />
         <AboutPage />
         <ContactForm />
       </div>
