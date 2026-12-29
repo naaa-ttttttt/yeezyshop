@@ -491,12 +491,12 @@ export default function BuildingTour() {
           {mode === "two" ? "← Back" : "Next room →"}
         </button>
       )}
-      {viewing && near && (
-        <div className="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-sm rounded-2xl bg-white/90 p-4 text-center text-neutral-900 shadow-lg">
+      {near && (mode === "start" || mode === "one") && (
+        <div className="fixed inset-x-4 bottom-44 z-50 mx-auto max-w-sm rounded-2xl bg-white/90 p-4 text-center text-neutral-900 shadow-lg">
           <p className="font-semibold">Yeezy Slides · ₦45,000</p>
           <div className="mt-2 flex justify-center gap-2">
             <Link href="/shop" className="rounded-full bg-neutral-900 px-5 py-2 text-sm font-semibold text-white">Shop Now</Link>
-            <button type="button" onClick={() => (wanted.current = false)} className="rounded-full border border-neutral-900 px-5 py-2 text-sm">Look around</button>
+            {viewing && <button type="button" onClick={() => (wanted.current = false)} className="rounded-full border border-neutral-900 px-5 py-2 text-sm">Look around</button>}
           </div>
           <p className="mt-2 text-[10px]">3D “Yeezy Slides” by Patrick Matthew (black) and Coop2wavvy (green), CC BY 4.0</p>
         </div>
