@@ -4,18 +4,18 @@
    data-theme="dark|light" overrides both (for the toggle later). */
 :root,
 [data-theme="dark"] {
-  --primary: #ffffff;
-  --on-primary: #000000;
-  --secondary: #161616;
-  --on-secondary: #f5f5f5;
-  --surface: #000000;
-  --surface-low: #0d0d0d;
-  --surface-mid: #161616;
-  --surface-high: #222222;
-  --on-surface: #f5f5f5;
-  --on-surface-variant: #b5b5b5;
+  --primary: #f3e9df;
+  --on-primary: #1c130e;
+  --secondary: #2c2018;
+  --on-secondary: #f3e9df;
+  --surface: #1c130e;
+  --surface-low: #231912;
+  --surface-mid: #2c2018;
+  --surface-high: #3a2b21;
+  --on-surface: #f3e9df;
+  --on-surface-variant: #c4ad9b;
   --outline: #8a8a8a;
-  --outline-variant: #2a2a2a;
+  --outline-variant: #453327;
   color-scheme: dark;
 }
 
@@ -368,3 +368,46 @@ main.kr section:not(.kr-head):nth-of-type(even), .kr main section:nth-of-type(ev
   from { clip-path: polygon(0 120px, 100% 0, 100% 100%, 0 100%); translate: 0 40px; }
   to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); translate: 0 0; }
 }
+
+/* stronger Konrad look */
+.kr-head { overflow: clip; }
+.kr-word { opacity: 0.12; }
+
+/* flat tabs, search and sort: lines instead of pills and grey bands */
+main.kr section:not(.kr-head):nth-of-type(even) { background: transparent; }
+.kr .overflow-x-auto > a, .kr .overflow-x-auto > button {
+  border: solid var(--on-surface); border-width: 0 0 1px; border-radius: 0;
+  background: transparent; color: var(--on-surface);
+}
+.kr .overflow-x-auto > [aria-pressed="true"], .kr .overflow-x-auto > [aria-current="true"] { border-bottom-width: 4px; }
+.kr div:has(> input[type="search"]), .kr select {
+  border-width: 0 0 1px; border-radius: 0; background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* heading shrinks away as you scroll past */
+    .kr-head > div {
+      animation: kr-leave linear both; animation-timeline: view(); animation-range: exit;
+    }
+    /* cards swing in from the sides */
+    main.kr article, .kr main article {
+      --from: -30vw; --turn: 50deg;
+      animation: kr-fly linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;
+    }
+    .kr .grid > :nth-child(even) article, .kr .grid > article:nth-child(even) { --from: 30vw; --turn: -50deg; }
+  }
+}
+@keyframes kr-leave { to { opacity: 0; scale: 0.8; } }
+@keyframes kr-fly { from { opacity: 0; transform: perspective(900px) translateX(var(--from)) rotateY(var(--turn)); } }
+
+/* Konrad background on inner pages */
+body:has(.kr) {
+  background: radial-gradient(ellipse at 50% 40%,
+    color-mix(in srgb, var(--surface), var(--on-surface) 10%),
+    var(--surface) 75%) fixed;
+}
+body:has(.kr) .dot { display: none; }
+
+/* home: keep page text readable over the 3D room */
+.home-pages { background: color-mix(in srgb, var(--surface) 80%, transparent); }
