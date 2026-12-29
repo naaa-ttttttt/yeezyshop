@@ -439,3 +439,5 @@ html[data-story] .home-page,
 html[data-story] footer {
   visibility: hidden;
 }
+
+html { overscroll-behavior-x: none; }
