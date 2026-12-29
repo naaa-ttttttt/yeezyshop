@@ -2,9 +2,11 @@
 
 import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Image, MeshReflectorMaterial } from "@react-three/drei";
+import { Image } from "@react-three/drei";
 import { BackSide, CanvasTexture, MathUtils, SRGBColorSpace, type Texture } from "three";
-import Bulbs from "./Bulbs";
+import Chandeliers from "./Chandeliers";
+import TerrazzoFloor from "./TerrazzoFloor";
+import Architecture from "./Architecture";
 
 const PHOTOS = [
   "yeezy-boost-350-v2-salt",
@@ -56,7 +58,7 @@ function Display({ index, glow, shadow }: { index: number; glow: Texture; shadow
         <boxGeometry args={[1.9, 1.6, 0.06]} />
         <meshStandardMaterial color="#ffffff" />
       </mesh>
-      <Image url={PHOTOS[index % PHOTOS.length]} scale={[1.7, 1.4]} position={[0, 2.2, 0.08]} />
+      <Image url={PHOTOS[index - Math.floor(index / 3) - 1]} scale={[1.7, 1.4]} position={[0, 2.2, 0.08]} />
       <mesh position={[0, 1.2, 0.2]}>
         <boxGeometry args={[2.1, 0.07, 0.45]} />
         <meshStandardMaterial color="#ffffff" />
@@ -71,22 +73,12 @@ function Room() {
 
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[ROOM_RADIUS, 96]} />
-        <MeshReflectorMaterial
-          color="#c9c4bc"
-          resolution={512}
-          blur={[400, 120]}
-          mixBlur={1}
-          mixStrength={1.2}
-          mirror={0.7}
-          roughness={0.6}
-        />
-      </mesh>
+      <TerrazzoFloor />
+      <Architecture />
 
       <mesh position={[0, ROOM_HEIGHT / 2, 0]}>
         <cylinderGeometry args={[ROOM_RADIUS, ROOM_RADIUS, ROOM_HEIGHT, 96, 1, true]} />
-        <meshStandardMaterial color="#e6e2db" roughness={0.95} side={BackSide} />
+        <meshStandardMaterial color="#efe6d2" roughness={0.95} side={BackSide} />
       </mesh>
 
       <mesh position={[0, ROOM_HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]}>
@@ -103,7 +95,7 @@ function Room() {
       </mesh>
 
       {Array.from({ length: DISPLAY_COUNT }, (_, index) => (
-        <Display key={index} index={index} glow={glow} shadow={shadow} />
+        index % 3 === 0 ? null : <Display key={index} index={index} glow={glow} shadow={shadow} />
       ))}
     </group>
   );
@@ -123,9 +115,9 @@ function WalkingCamera() {
     const angle = drift.current + scroll.current * Math.PI * 1.5;
     camera.position.set(Math.sin(angle) * 4, 1.8, -Math.cos(angle) * 4);
     camera.lookAt(
-      Math.sin(angle + 0.8) * ROOM_RADIUS,
+      Math.sin(angle + 1.1) * ROOM_RADIUS,
       2,
-      -Math.cos(angle + 0.8) * ROOM_RADIUS,
+      -Math.cos(angle + 1.1) * ROOM_RADIUS,
     );
   });
 
@@ -135,13 +127,13 @@ function WalkingCamera() {
 export default function GalleryRoom() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10">
-      <Canvas flat camera={{ fov: 60 }} dpr={[1, 1.5]}>
+      <Canvas flat camera={{ fov: 70 }} dpr={[1, 1.5]}>
         <hemisphereLight args={["#ffffff", "#d8d2c8", 2.3]} />
         <pointLight position={[0, 4.5, 0]} intensity={40} />
         <Suspense fallback={null}>
           <Room />
         </Suspense>
-        <Bulbs />
+        <Chandeliers />
         <WalkingCamera />
       </Canvas>
     </div>
