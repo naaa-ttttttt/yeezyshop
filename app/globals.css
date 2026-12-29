@@ -411,3 +411,10 @@ body:has(.kr) .dot { display: none; }
 
 /* home: keep page text readable over the 3D room */
 .home-pages { background: color-mix(in srgb, var(--surface) 80%, transparent); }
+
+/* gallery columns drift downwards forever */
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-down { animation: gallery-down linear infinite; }
+  .gallery-down:hover { animation-play-state: paused; }
+}
+@keyframes gallery-down { from { translate: 0 -50%; } to { translate: 0 0; } }
